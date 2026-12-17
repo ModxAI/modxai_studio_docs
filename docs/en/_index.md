@@ -4,32 +4,47 @@
 
 - [Introduction](./getting-started/introduction.md)
 - [Quick Start](./getting-started/quick-start.md)
+- [Environment Configuration](./features/settings/environment.md)
+- [Model Management](./features/models/overview.md)
 
-## Feature Overview
+## Agents & Multimodal
 
 ### Agent Workbench
 
 - [Agent Overview](./features/agent/overview.md)
 - [Role Configuration](./features/agent/roles.md)
 - [Task Delegation](./features/agent/delegation.md)
-- [Advanced Settings](./features/agent/advanced-settings.md)
+- [Workspace Browser](./features/agent/workspace.md)
+- [Inbox](./features/agent/inbox.md)
 - [Attachments & Knowledge Bases](./features/agent/attachments.md)
+- [Use Studio Features from an Agent](./features/agent/app-services.md)
 - [Voice Input](./features/agent/voice-input.md)
 - [Auto Approval & Security](./features/agent/auto-approval.md)
 - [Instruction Settings](./features/agent/profile-settings.md)
 - [Preset Management](./features/agent/presets.md)
-- [Workspace Browser](./features/agent/workspace.md)
-- [Use Studio Features from an Agent](./features/agent/app-services.md)
-- [Inbox](./features/agent/inbox.md)
+- [Advanced Settings](./features/agent/advanced-settings.md)
 
-### ModxAI CLI
+### AI Chat
+
+- [Chat Overview](./features/chat/overview.md)
+- [Prompt Generation](./features/chat/prompt-generation.md)
+
+### [Memory Management](./features/memory/overview.md)
+
+### [Image & Video Generation (SD)](./features/sdchat/overview.md)
+
+### [Speech Synthesis (TTS)](./features/tts/overview.md)
+
+## ModxAI CLI
 
 - [Overview & Installation](./features/cli/overview.md)
 - [Interactive Terminal (TUI)](./features/cli/tui.md)
-- [Command Reference](./features/cli/commands.md)
 - [External Agent Integration](./features/cli/external-agents.md)
 - [Parallel Runs & Delegation](./features/cli/delegation.md)
 - [LAN Inference](./features/cli/lan.md)
+- [Command Reference](./features/cli/commands.md)
+
+## Integrations & Automation
 
 ### MCP External Tools
 
@@ -39,35 +54,11 @@
 - [Using MCP in Agents](./features/mcp/agent-tools.md)
 - [Management and Troubleshooting](./features/mcp/manage.md)
 
-### AI Chat
+### [Messaging Channels & Gateway](./features/gateway/overview.md)
 
-- [Chat Overview](./features/chat/overview.md)
-- [Prompt Generation](./features/chat/prompt-generation.md)
+### [Scheduled Tasks](./features/scheduler/overview.md)
 
-### Memory Management
-
-- [Memory Management Overview](./features/memory/overview.md)
-
-### Scheduled Tasks
-
-- [Scheduled Tasks Overview](./features/scheduler/overview.md)
-
-### External Access
-
-- [External Access](./features/gateway/overview.md)
-
-### Model Library
-
-- [Model Management](./features/models/overview.md)
-
-### RSI Self Improvement
-
-- [RSI Overview](./features/rsi/overview.md)
-- [Configure and Start a Run](./features/rsi/configure.md)
-- [Evaluation Tasks and Conversation Imports](./features/rsi/evaluation-tasks.md)
-- [Improve a Skill](./features/rsi/skills.md)
-- [Compare and Export Results](./features/rsi/results.md)
-- [History, Continuation, and Troubleshooting](./features/rsi/history.md)
+## Data, Training & Evolution
 
 ### Data Processing
 
@@ -94,19 +85,18 @@
 - [Decision Evaluation & Release Gate](./features/decision/evaluation.md)
 - [Loading & Invocation](./features/decision/usage.md)
 
-### SD Chat
+### RSI Self Improvement
 
-- [Image & Video Generation](./features/sdchat/overview.md)
+- [RSI Overview](./features/rsi/overview.md)
+- [Configure and Start a Run](./features/rsi/configure.md)
+- [Evaluation Tasks and Conversation Imports](./features/rsi/evaluation-tasks.md)
+- [Improve a Skill](./features/rsi/skills.md)
+- [Compare and Export Results](./features/rsi/results.md)
+- [History, Continuation, and Troubleshooting](./features/rsi/history.md)
 
-### TTS Speech Synthesis
-
-- [Speech Synthesis Overview](./features/tts/overview.md)
-
-### Settings
+## System & Support
 
 - [Settings Overview](./features/settings/overview.md)
-- [Environment Configuration](./features/settings/environment.md)
-
-## Help
-
+- [Data Directories & Cleanup](./support/data-and-cleanup.md)
+- [Troubleshooting](./support/troubleshooting.md)
 - [FAQ](./faq.md)

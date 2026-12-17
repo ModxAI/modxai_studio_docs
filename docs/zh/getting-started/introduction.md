@@ -42,7 +42,7 @@ ModxAI 1.2.2 正式提供 **Windows 桌面版**（ModxAI Studio，Windows 10/11 
 - 使用 macOS 命令行版：[ModxAI CLI 概览](../features/cli/overview.md)。
 - 希望模型替你执行任务：[智能体概览](../features/agent/overview.md)。
 - 已有任务，希望逐轮改进结果：[RSI 概览](../features/rsi/overview.md)。
-- 需要解决安装或运行问题：[常见问题](../faq.md)。
+- 需要解决安装或运行问题：[故障排查](../support/troubleshooting.md) · [数据目录与卸载清理](../support/data-and-cleanup.md) · [常见问题](../faq.md)。
 
 适用版本：ModxAI 1.2.2（Windows 桌面版 / macOS 命令行版）。
 

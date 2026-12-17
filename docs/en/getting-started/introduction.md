@@ -42,7 +42,7 @@ Open the **Model Center**, **Self Improvement**, or **More** submenu and select 
 - Using the macOS CLI: [ModxAI CLI Overview](../features/cli/overview.md).
 - Have the model carry out a task: [Agent Overview](../features/agent/overview.md).
 - Improve results over repeated task evaluations: [RSI Overview](../features/rsi/overview.md).
-- Resolve setup or runtime problems: [FAQ](../faq.md).
+- Resolve setup or runtime problems: [Troubleshooting](../support/troubleshooting.md) · [Data Directories & Cleanup](../support/data-and-cleanup.md) · [FAQ](../faq.md).
 
 Applies to: ModxAI 1.2.2 (Windows desktop / macOS CLI).
 
