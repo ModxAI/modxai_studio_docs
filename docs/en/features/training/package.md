@@ -1,9 +1,9 @@
 # Training Quantize Module Details
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
-Export training results as GGUF files. Choose weight merging, format conversion, or quantization options for your intended use.
+Export training results as GGUF files. Choose weight merging, format conversion, or quantization options for your intended use. When exporting a **Decision Fine-Tuning** task, the view switches to **Recommended Precision** (`Q8_0`) and **Lightweight Mode** (`Q4_K_M`) presets with an **Auto-register** toggle (standalone LoRA export is not supported for decision models)—see [Decision Model Training & Export](../decision/training.md).
 
 ## Table of Contents
 - [Overview](#overview)

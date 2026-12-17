@@ -1,6 +1,9 @@
 # Scheduled Tasks
 
-Run an agent, curate memories, process data, train a model, or run self-improvement on a schedule. You can also pass the output from one successful task to another.
+> v1.2.2
+> 2026-12
+
+Run an agent, curate memories, process data, train a model, run self-improvement, or execute decision-model evaluations on a schedule. You can also pass the output from one successful task downstream to another.
 
 In the sidebar, open **More → Tasks**.
 
@@ -11,8 +14,9 @@ In the sidebar, open **More → Tasks**.
 | **Agent** | Prepare a main-role model, tools, and task prompt. If using an existing conversation, check its settings first. |
 | **Memory Curation** | Use a local main model. Choose the last 24 hours, selected conversations, or a date range. |
 | **Data Processing** | Prepare the files, models, and environment for the selected data type, such as generating training samples from text or updating a knowledge base. |
-| **Model Training** | Prepare the training environment and a template. Choose training data or bind a training file from an upstream task. This category also includes memory fine-tuning. |
+| **Model Training** | Prepare the training environment and a template. Choose training data or reference a training file from an upstream task. This category also includes memory fine-tuning and Decision Fine-Tuning. |
 | **Self-Improvement** | Prepare the prompt or Skill configuration, evaluation tasks, and models. |
+| **Decision Evaluation** | Supports **Frozen-Set Evaluation** (scheduled or chained downstream of training to verify a held-out test set against release gates—failing any gate marks the run failed and blocks downstream tasks) and **Uncertain Threshold Check** (periodically checks accumulated low-confidence records and notifies you when the threshold is reached). See [Decision Models](../decision/usage.md). |
 
 ## Create and Edit Tasks
 
@@ -33,10 +37,12 @@ For example, prepare training data first, then train a model:
 
 1. Save a **Data Processing** task that produces training data.
 2. Create a **Model Training** task. Under **Upstream Source**, choose **Scheduled Task** and select the task you just saved. Select **Upstream Only** and run only on upstream success.
-3. Select **Bind artifact** and map **Training data** to **Training file**. If available, bind matching validation data to **Validation file**. Check the template and data format, then save and enable the two tasks.
+3. Select **Reference Output** and map **Training data** from the upstream outputs to **Training file**. If available, reference matching validation data for **Validation file**. Check the template and data format, then save and enable the two tasks.
 4. After the first task finishes, check the downstream **Run History** for its inputs and results. If a required output is missing, review the upstream run before retrying.
 
-To use the output of an already completed run, use **Select Run** for the appropriate source. This is different from waiting for the next upstream trigger. The picker shows outputs that are compatible with the selected target.
+When a downstream **Agent** task uses **Reference Output** to receive upstream results and also includes a custom task prompt, ModxAI combines your custom prompt with the upstream output rather than discarding your instructions.
+
+To use the output of an already completed run, use **Select Run** for the appropriate source. This is different from waiting for the next upstream trigger. The picker lists upstream outputs compatible with the selected target field.
 
 ## Run History
 
@@ -50,4 +56,4 @@ Select a task to review run status, triggers, errors, and result files. Select *
 
 ## Notes
 
-Keep the app open and the device running for scheduled execution. Check that models, files, and permissions will still be available. Tasks using online models or external tools need a connection and may incur provider charges. Before enabling unattended runs, review tools and approvals, especially for tasks that modify files, start training, or call an external service.
+Keep the app open and the device running for scheduled execution. Check that models, files, and permissions will still be available. Tasks using online models or external tools need a connection and may incur provider charges. Before enabling unattended runs, review tools and approvals, especially for tasks that modify files, start training, or call an external service. Unattended scheduled Agent tasks skip clarifying questions automatically during execution so subsequent schedules are never blocked.

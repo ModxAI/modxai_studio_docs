@@ -11,6 +11,7 @@
 
 - [Agent Overview](./features/agent/overview.md)
 - [Role Configuration](./features/agent/roles.md)
+- [Task Delegation](./features/agent/delegation.md)
 - [Advanced Settings](./features/agent/advanced-settings.md)
 - [Attachments & Knowledge Bases](./features/agent/attachments.md)
 - [Voice Input](./features/agent/voice-input.md)
@@ -20,6 +21,15 @@
 - [Workspace Browser](./features/agent/workspace.md)
 - [Use Studio Features from an Agent](./features/agent/app-services.md)
 - [Inbox](./features/agent/inbox.md)
+
+### ModxAI CLI
+
+- [Overview & Installation](./features/cli/overview.md)
+- [Interactive Terminal (TUI)](./features/cli/tui.md)
+- [Command Reference](./features/cli/commands.md)
+- [External Agent Integration](./features/cli/external-agents.md)
+- [Parallel Runs & Delegation](./features/cli/delegation.md)
+- [LAN Inference](./features/cli/lan.md)
 
 ### MCP External Tools
 
@@ -75,6 +85,14 @@
 - [Model Evaluation](./features/training/evaluate.md)
 - [Model Testing](./features/training/test.md)
 - [Model Quantize](./features/training/package.md)
+
+### Decision Models
+
+- [Decision Models Overview](./features/decision/overview.md)
+- [Preparing Decision Data](./features/decision/data.md)
+- [Training & Export](./features/decision/training.md)
+- [Decision Evaluation & Release Gate](./features/decision/evaluation.md)
+- [Loading & Invocation](./features/decision/usage.md)
 
 ### SD Chat
 

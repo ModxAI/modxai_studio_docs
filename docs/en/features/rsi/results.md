@@ -1,5 +1,8 @@
 # Compare and Export Results
 
+> v1.2.2
+> 2026-12
+
 Review each round's changes, answers, and evidence, then choose a prompt or Skill to keep. You can use the recommended solution or export another existing round.
 
 ## Review the results
@@ -21,6 +24,14 @@ For a Skill, select a round and file in **Compare** or **Export**, then select *
 - The baseline may remain recommended if no better solution was selected. More rounds do not guarantee improvement.
 - An excerpt warning means grading used only part of the evidence. If no valid comparison completed, existing content is still available but needs separate verification.
 - Scores should not be treated as a direct ranking across changes to models, parameters, tasks, material, or environment.
+
+### Viewing Objective Judge Results (Dual-Score Gate)
+
+When **Objective Judge** is enabled for a run, the results view displays an additional **Dual-Score Gate** panel:
+
+- Displays **Blended Total Score**, **Teacher Score**, and **Objective Decision Score** side by side so you can compare qualitative teacher grading against rule compliance at a glance.
+- Badges gate compliance directly (**Hard Gate Passed** or **Hard Gate Failed**); expand **Objective Rule Details** to inspect the predicted answer, expected answer, and confidence score for every rule item.
+- If any **Hard Gate** fails, that round's total score is capped at the configured **Failed Gate Cap**, preventing it from triggering early target-score stopping or being selected as the recommended solution.
 
 ## Copy or export
 

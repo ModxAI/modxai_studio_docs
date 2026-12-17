@@ -1,7 +1,7 @@
 # Role Configuration
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 The agent uses a multi-role collaboration architecture, where each role handles different aspects of a task. This topic describes the purpose and configuration of each role.
 
@@ -25,7 +25,7 @@ Open **Runtime Settings** (gear icon) at the top right of the agent page.
 | Role | Core Responsibility | Default Status | Tool Permissions |
 |------|--------------------|----------------|------------------|
 | Main Role | Reasoning, tool orchestration, final response | Required | All optional |
-| Evaluate Role | Review response quality, provide feedback | Enabled by default | Limited tools by default |
+| Evaluate Role | Review response quality, provide feedback | Disabled by default on new configs | Limited tools by default |
 | Summary Role | Context compression, auxiliary summarization | Disabled by default | Limited tools by default |
 | Memory Role | Fuzzy memory search (fine-tuned model) | Disabled by default | Tools prohibited |
 | Security Role | High-risk content pre-screening | Disabled by default | Tools prohibited by default |
@@ -42,7 +42,7 @@ Open **Runtime Settings** (gear icon) at the top right of the agent page.
 - Understand user task objectives and break them down into execution steps
 - Select appropriate tools to complete tasks
 - Generate final responses
-- Delegate subtasks to other roles as needed
+- Delegate subtasks to sub-roles in parallel as needed
 
 ### Connection Types
 
@@ -66,7 +66,7 @@ The main role supports three model connection methods:
 |-----------|---------|-------------|
 | Temperature | 0.6 | Controls response randomness |
 | Max Generation Length | 0 (auto) | 0 means auto-calculated as 30% of context |
-| Max Tool Rounds | 100 | Maximum tool call rounds per single task |
+| Max Tool Rounds | -1 (unlimited) | Unlimited by default on new configs; set to `0` to disable tools |
 | Inference Timeout | 600 s | Maximum wait time per inference |
 | Streaming Output | Enabled | Real-time content display |
 | Thinking Mode | Enabled | Supports model-native thinking blocks |
@@ -75,7 +75,7 @@ The main role supports three model connection methods:
 
 ## Evaluate Role
 
-**Enabled by default**, responsible for reviewing the quality of the main role's formal response.
+**Disabled by default on newly created configurations** (existing saved presets retain their previous toggle), responsible for reviewing the quality of the main role's formal response when enabled.
 
 ### Core Responsibilities
 
@@ -86,8 +86,8 @@ The main role supports three model connection methods:
 
 ### Configuration Notes
 
-- Enabled by default; can be disabled in role parameters.
-- When disabled, the main role's response bypasses quality review.
+- Disabled by default on new configs starting in 1.2.2; enable manually in role parameters when strict quality review is required.
+- Leaving it disabled skips end-of-turn review overhead for faster everyday responses.
 - Inference parameters are conservative (temperature 0.6) to ensure evaluation consistency.
 - Tool rounds limited to 5.
 - Streaming output not supported.
@@ -166,22 +166,22 @@ The system uses **two-layer security detection**:
 
 ## Custom Roles
 
-Write the role’s job in its system prompt. The main role hands it a subtask, or you call it by role name. This stays inside the current task. It is not a separate multi-agent product.
+Write the role’s job in its system prompt. The main role hands it a subtask, or you call it by role name. This stays inside the current task.
 
 ### Use Cases
 
-- Code Review: Delegate to an independent reviewer role
-- Multi-language Translation: Delegate to a dedicated translation role
-- Multi-perspective Analysis: Different roles use different models to analyze from different angles
+- Code Review: Delegate to an independent read-only reviewer role
+- Multi-language Translation: Delegate to dedicated translation sub-roles in parallel
+- Multi-perspective Analysis: Combine specialized models across different subtasks
 
 ### Configuration Notes
 
-- Click **Add Role** to create a new delegate role.
-- Each custom role can independently configure models, prompts, and tool sets.
-- The main role can invoke custom roles by name to complete tasks.
-- Default delegation mode is synchronous.
+- Click **Add Role** to create a delegated sub-role.
+- Each sub-role can independently configure models, system prompts, permitted tools, **Read-Only Mode**, **Isolated Mode**, and **Output Schema**; the main role configures **Concurrency Limit** (`4` by default, range `1–16`).
+- Newly created sub-roles default to **Max Tool Rounds** = `100` and **Inference Timeout** = `600` seconds.
+- The main role can dispatch multiple background subtasks to sub-roles in parallel, steer active subtasks mid-run, or cancel individual subtasks; see [Task Delegation & Background Tasks](./delegation.md).
 
-> Note: When the main role is using a local LLM, sub-roles can only reuse the same model or switch to HF / Online backends.
+> Note: When the main role occupies the local `llama.cpp` LLM, sub-roles must reuse that same local model or switch to HF, Online, or LAN backends. Delegation depth is limited to a single level (sub-roles do not delegate further).
 
 ---
 
@@ -222,14 +222,18 @@ The online backend calls cloud models with the OpenAI-compatible Chat Completion
 
 ### Advanced Inference Parameters
 
-| Parameter | Description | Default |
+| Parameter | Description | Main Role Default |
 |-----------|---------|-------------|
-| Max Tool Rounds | Maximum tool call rounds per single task | 100 |
-| Inference Timeout | Maximum wait time per inference | 600 s |
+| Max Tool Rounds | Maximum tool call rounds per task (`-1` = unlimited, `0` = disable tools) | -1 (sub-role default: 100) |
+| Inference Timeout | Maximum wait time per inference in seconds | 600 |
 | Fast Mode | Skip feedback process before tool call | Disabled |
 | Thinking Mode | On: the thinking trace stays in the reply. Off: the model does not produce a thinking trace | Enabled |
 | Thinking Depth | Thinking level for a local model. A higher level is slower. The highest level is Max | — |
 | KV Cache / MTP | Inference-tuning parameters for local LLMs and multimodal models | — |
+| Read-Only Mode | Restrict role to read-only operations without modifying workspace files (main & sub-roles) | Disabled |
+| Isolated Mode | Exclude workspace instructions, personal preferences, and long-term memories (main & sub-roles) | Disabled |
+| Concurrency Limit | Maximum simultaneously active delegated sub-roles (main role only, `1–16`) | 4 |
+| Output Schema | Validate the role's final response against a JSON Schema (main & sub-roles) | Empty |
 
 ### Toolset Configuration
 

@@ -1,6 +1,15 @@
 # Quick Start
 
-Follow these steps to start your first local chat. Installation path examples use Windows notation.
+> v1.2.2
+> 2026-12
+
+Follow these steps to complete your first local chat on the Windows desktop app (ModxAI Studio, Windows 10/11 64-bit).
+
+If you are using a **Mac (M-series)**, you can install the standalone **ModxAI CLI** (`modx`) directly. Run the command below in Terminal, then add `~/.local/bin` to your `PATH` to start chatting—see [ModxAI CLI Overview](../features/cli/overview.md) for full instructions:
+
+```sh
+curl -fsSL https://releases.modxai.net/cli/install.sh | sh
+```
 
 ---
 
@@ -68,6 +77,9 @@ After completing the basic chat, you can explore more features:
 | Feature | Description | Documentation |
 |---------|-------------|---------------|
 | **Agent** | Let AI autonomously execute tasks: web search, file operations, terminal commands | [Agent](../features/agent/overview.md) |
+| **Task Delegation** | Delegate parallel background subtasks to sub-roles with mid-run steering and selective cancellation | [Task Delegation](../features/agent/delegation.md) |
+| **ModxAI CLI** | Chat directly in the Mac terminal or invoke local capabilities from scripts and external agents | [ModxAI CLI](../features/cli/overview.md) |
+| **Decision Models** | Run fast structured Yes/No, Single Choice, and Score judgments alongside chat LLMs | [Decision Models](../features/decision/overview.md) |
 | **Workspace** | Preview files the agent reads or writes, share notes, link earlier tasks | [Workspace Browser](../features/agent/workspace.md) |
 | **Memory** | Review, edit, and export long-term memories | [Memory](../features/memory/overview.md) |
 | **Scheduled Tasks** | Schedule an agent, memory curation, data processing, training, or prompt and Skill improvements | [Scheduled Tasks](../features/scheduler/overview.md) |

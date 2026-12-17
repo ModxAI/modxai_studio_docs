@@ -60,7 +60,7 @@ Suitable for processing various documents, articles, technical materials, and ot
 
 **Structured Data (JSON)**:
 
-For existing JSON/JSONL, open **Self Improvement → Dataset → TRN → Text**, select the structured **JSON** file type, and choose the training format: SFT, Pretrain, or DPO. This route runs only **Convert/Parse → Output** (steps 0 and 10), without text cleaning or AI synthesis.
+For existing JSON/JSONL, open **Self Improvement → Dataset → TRN → Text**, select the structured **JSON** file type, and choose the training format: SFT, Pretrain, DPO, or **Decision Data**. This route runs only **Convert/Parse → Output** (steps 0 and 10), without text cleaning or AI synthesis. To prepare decision model datasets, see [Preparing Decision Data](../decision/data.md).
 
 1. Select input and output directories and the JSON file type.
 2. Select the training format.

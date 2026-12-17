@@ -16,13 +16,15 @@ ModxAI Studio 将模型管理、聊天、智能体、内容生成、数据处理
 - **[语音合成](../features/tts/overview.md)**：用所选语音模型生成音频。支持的语言、音色和参考音频能力由模型决定。
 - **[数据处理](../features/dataset/overview.md)**：处理文本、代码等资料，生成训练数据或知识库；也可[转录音频](../features/dataset/audio2text.md)。
 - **[模型训练](../features/training/prepare.md)**：准备数据和模型，运行 LoRA 训练、查看训练过程、测试或评估结果，并按需要导出。
+- **[决策模型](../features/decision/overview.md)**：训练并运行专门做是非、单选与打分判断的轻量本地模型，与聊天大模型高低搭配。
 - **[记忆管理](../features/memory/overview.md)**：整理智能体记忆与收藏，并导出为后续训练或知识库资料。
-- **[定时任务](../features/scheduler/overview.md)**：按计划执行任务、把上游产物交给下游，或查看运行记录和结果。
+- **[定时任务](../features/scheduler/overview.md)**：按计划执行任务、把上游结果交给下游，或查看运行记录。
 - **[外部访问](../features/gateway/overview.md)**：连接支持的消息频道，或让外部程序通过网关调用智能体。
+- **[ModxAI CLI](../features/cli/overview.md)**：面向 Mac（M 系列芯片）的独立命令行工具，支持终端对话、脚本自动化与外部智能体调用。
 
 ## 环境与设备准备
 
-本指南适用于 Windows 桌面版。安装包适用的平台以[下载页面](https://www.modxai.net/zh/download)和对应安装包说明为准。不要把某个模型能加载，理解为所有功能都能在同一配置下运行。
+ModxAI 1.2.2 正式提供 **Windows 桌面版**（ModxAI Studio，Windows 10/11 64 位）和 **macOS 命令行版**（ModxAI CLI，`modx`，支持 M 系列芯片）。macOS 桌面版、Linux ARM64 版本与 Windows 命令行版即将推出。具体安装方式以[下载页面](https://www.modxai.net/zh/download)为准。不要把某个模型能加载，理解为所有功能都能在同一配置下运行。
 
 - 本地推理需要为模型文件、上下文和运行过程预留足够内存或显存。
 - 图像、视频和训练任务通常比短文本推理需要更多资源，先用小任务验证配置。
@@ -36,11 +38,12 @@ ModxAI Studio 将模型管理、聊天、智能体、内容生成、数据处理
 
 ## 从哪里开始
 
-- 第一次使用：[快速开始](./quick-start.md)。
+- 第一次使用 Windows 桌面版：[快速开始](./quick-start.md)。
+- 使用 macOS 命令行版：[ModxAI CLI 概览](../features/cli/overview.md)。
 - 希望模型替你执行任务：[智能体概览](../features/agent/overview.md)。
 - 已有任务，希望逐轮改进结果：[RSI 概览](../features/rsi/overview.md)。
 - 需要解决安装或运行问题：[常见问题](../faq.md)。
 
-适用版本：Windows 桌面版 1.2.0。
+适用版本：ModxAI 1.2.2（Windows 桌面版 / macOS 命令行版）。
 
-文档更新：2026-11-25。
+文档更新：2026 年 12 月 15 日。

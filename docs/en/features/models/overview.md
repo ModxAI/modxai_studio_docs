@@ -1,7 +1,7 @@
 # Model Library
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Use the Model Library to download, import, load, and manage models.
 
@@ -14,9 +14,9 @@ Open **Model Center** in the main menu. To download a model, choose **Download**
 - [Model Categories](#model-categories)
 - [Model Import](#model-import)
 - [Model Download](#model-download)
+- [LAN Inference Service](#lan-inference-service)
 - [Model Load and Unload](#model-load-and-unload)
 - [Model Management](#model-management)
-- [LAN Inference Service](#lan-inference-service)
 - [System Resource Monitoring](#system-resource-monitoring)
 - [Usage Statistics](#usage-statistics)
 - [Notes](#notes)
@@ -25,7 +25,7 @@ Open **Model Center** in the main menu. To download a model, choose **Download**
 
 ## Environment Requirements
 
-###  External Environment Dependencies
+### External Environment Dependencies
 
 The following model types require environment to be installed in **Settings** before loading:
 
@@ -38,6 +38,7 @@ The following model types require environment to be installed in **Settings** be
 The following model types **do not** require environment and can be used directly:
 
 - **Chat Model**: Uses llama.cpp inference engine.
+- **Decision Model**: Uses llama.cpp inference engine.
 - **Multimodal Model**: Uses llama.cpp inference engine.
 
 ### Environment Installation
@@ -71,7 +72,8 @@ The Model Library page is divided into the following areas:
 
 ### Model Category Tabs
 
-- **Chat Model**: Text conversation model.
+- **Chat Model**: Text conversation model (supports GGUF and HF Transformers backends).
+- **Decision Model**: Lightweight model dedicated to fast structured classification, judgment, and scoring. See [Decision Model Loading & Invocation](../decision/usage.md).
 - **Embedding Model**: Used for RAG retrieval or generating embedding models required for RAG datasets.
 - **Rerank Model**: Used for reordering retrieval results.
 - **Multimodal Model**: Supports image-text understanding.
@@ -134,6 +136,18 @@ After importing an HF Transformers format chat model, the following configuratio
 Local AI nodes in data processing can reuse a llama.cpp chat model when its configuration matches. Matching includes the base model, LoRA, context size, and runtime parameters, not only the model name.
 
 Finishing a processing step does not itself unload the shared model, but data processing and chat compete for compute resources, so chat may wait or respond more slowly. Switching configurations may also be blocked while other tasks use the model. See [Model Reuse in Data Processing](../dataset/overview.md#model-reuse-mechanism).
+
+### Decision Model
+
+**Usage**: Evaluates plain-text or JSON inputs against predefined decision rules for Yes/No, Single Choice, or Score judgments, returning structured answers with calibrated confidence scores (does not generate free-form chat prose).
+
+**Format Support**:
+- `.gguf`: Merged standalone decision model; automatically links `decision_schema.json` when located in the same folder.
+
+**Features**:
+- Runs on an independent slot alongside chat models so both can remain resident in memory simultaneously.
+- **Decision Settings** exposes **Context Size** (`4096` default), **Compute Device**, **Memory Lock**, **Uncertain Records**, and **Rule Preview**.
+- See [Decision Model Loading & Invocation](../decision/usage.md) for import, loading, and the four invocation channels.
 
 ### Embedding Model
 
@@ -283,6 +297,7 @@ Rerank models use a cross-encoder architecture with high computational complexit
 1. **Click Import Button**: Click "Import" under the corresponding model category tab.
 2. **Select File**:
    - **Chat/Multimodal**: Select a `.gguf` or `.bin` file. For HF chat models, select the directory containing `.safetensors` files.
+   - **Decision**: Select an exported `.gguf` decision model file (`decision_schema.json` in the same folder links automatically).
    - **Embedding/Rerank**: Select `.safetensors` file or directory containing the file.
    - **SD Model**: Use the separate SD import dialog.
    - **TTS Model**: Select the `.pth` weights file.
@@ -434,7 +449,7 @@ After loading a model, ModxAI Studio automatically exposes an OpenAI-compatible 
   - Chat/Multimodal: Max 1 LoRA loaded.
   - SD Model: Multiple LoRA files under specified directory can be loaded simultaneously.
 - **Auto Unload**: Loading a new model automatically unloads the old one.
-- **Concurrency Limit**: The agent cannot keep a chat model and a multimodal model loaded at the same time. Chat, embedding, rerank, SD, TTS, and STT can be loaded together.
+- **Concurrency Limit**: The agent cannot keep a chat model and a multimodal model loaded at the same time. Chat, decision, embedding, rerank, SD, TTS, and STT models can be loaded together.
 
 ### Context Size Setting
 
@@ -521,6 +536,7 @@ Open **More → Toolbox → Local Model Usage** to view input tokens, output tok
 ### File Format Restrictions
 
 - **Chat**: `.gguf` or `.bin` files, or an HF model directory containing `.safetensors` files.
+- **Decision**: Merged `.gguf` files.
 - **Multimodal**: `.gguf` or `.bin` files.
 - **Embedding/Rerank**: Only supports `.safetensors` (Optional directory import).
 - **SD Model**: Only supports `.gguf/.safetensors/.bin`.
@@ -541,7 +557,7 @@ Environment is automatically checked when loading the following models:
 - **LoRA Limit**:
   - Chat/Multimodal: Max 1 LoRA.
   - SD Model: Multiple LoRA (Unlimited quantity, but limited by VRAM).
-- **Concurrency Limit**: Chat and Multimodal cannot be loaded simultaneously. Chat, Embedding, Rerank, SD, TTS, STT can be loaded simultaneously.
+- **Concurrency Limit**: Chat and Multimodal cannot be loaded simultaneously. Chat, Decision, Embedding, Rerank, SD, TTS, and STT can be loaded simultaneously.
 
 ### Deletion Protection
 

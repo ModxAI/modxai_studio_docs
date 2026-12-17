@@ -11,18 +11,20 @@ Local-model inference runs on your machine. Online models, web tools, and extern
 - **[Agent](../features/agent/overview.md)**: Configure roles, tools, and a workspace for multi-step tasks. Review progress, to-dos, and file changes.
 - **[AI Chat](../features/chat/overview.md)**: Talk to models, use images or knowledge-base material where supported, and bookmark conversations.
 - **[RSI](../features/rsi/overview.md)**: Iterate prompts or Skills against evaluation tasks, inspect each round, and choose a version to save.
-- **[Model Center](../features/models/overview.md)**: Download, import, and load chat, multimodal, embedding, reranking, image, and speech models. Formats and environments vary by model category.
+- **[Model Center](../features/models/overview.md)**: Download, import, and load chat, decision, multimodal, embedding, reranking, image, and speech models. Formats and environments vary by model category.
 - **[Image & Video Generation](../features/sdchat/overview.md)**: Use suitable models for text-to-image, image-to-image, or video generation.
 - **[Speech Synthesis](../features/tts/overview.md)**: Generate audio with a selected speech model. Languages, voices, and reference-audio support depend on the model.
 - **[Data Processing](../features/dataset/overview.md)**: Process text, code, and other material into training data or knowledge bases, or [transcribe audio](../features/dataset/audio2text.md).
 - **[Model Training](../features/training/prepare.md)**: Prepare data and models, run LoRA training, monitor progress, test or evaluate results, and export as needed.
+- **[Decision Models](../features/decision/overview.md)**: Train and run lightweight local models dedicated to Yes/No, Single Choice, and Score judgments alongside chat LLMs.
 - **[Memory Management](../features/memory/overview.md)**: Organize agent memories and bookmarks, then export them for training or knowledge-base use.
 - **[Scheduled Tasks](../features/scheduler/overview.md)**: Schedule tasks, pass results to downstream tasks, and review run history.
 - **[External Access](../features/gateway/overview.md)**: Connect supported messaging channels or let external applications call the agent through the gateway.
+- **[ModxAI CLI](../features/cli/overview.md)**: Standalone command-line tool for Mac (M-series), supporting interactive terminal sessions, script automation, and external agent integration.
 
 ## Environment and Hardware Preparation
 
-This guide covers the Windows desktop edition. Check the [download page](https://www.modxai.net/en/download) and package instructions for supported platforms. Loading one model successfully does not mean that every feature will work with the same configuration.
+ModxAI 1.2.2 provides the **Windows desktop app** (ModxAI Studio, Windows 10/11 64-bit) and the **macOS CLI** (ModxAI CLI, `modx`, for M-series Macs). The macOS desktop app, Linux ARM64 builds, and Windows CLI are coming soon. Check the [download page](https://www.modxai.net/en/download) for current installers. Loading one model successfully does not mean that every feature will work with the same configuration.
 
 - Local inference needs enough RAM or VRAM for model files, context, and runtime use.
 - Image, video, and training tasks generally need more resources than short text inference. Validate your setup with a small task first.
@@ -36,11 +38,12 @@ Open the **Model Center**, **Self Improvement**, or **More** submenu and select 
 
 ## Where to Start
 
-- First use: [Quick Start](./quick-start.md).
+- First time on Windows desktop: [Quick Start](./quick-start.md).
+- Using the macOS CLI: [ModxAI CLI Overview](../features/cli/overview.md).
 - Have the model carry out a task: [Agent Overview](../features/agent/overview.md).
 - Improve results over repeated task evaluations: [RSI Overview](../features/rsi/overview.md).
 - Resolve setup or runtime problems: [FAQ](../faq.md).
 
-Applies to: Windows desktop edition 1.2.0.
+Applies to: ModxAI 1.2.2 (Windows desktop / macOS CLI).
 
-Guide updated: 2026-11-25.
+Guide updated: 2026-12-15.

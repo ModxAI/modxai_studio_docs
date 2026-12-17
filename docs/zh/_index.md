@@ -11,6 +11,7 @@
 
 - [智能体概览](./features/agent/overview.md)
 - [角色配置](./features/agent/roles.md)
+- [任务委派](./features/agent/delegation.md)
 - [高级参数](./features/agent/advanced-settings.md)
 - [附件与知识库](./features/agent/attachments.md)
 - [语音输入](./features/agent/voice-input.md)
@@ -20,6 +21,15 @@
 - [工作区浏览器](./features/agent/workspace.md)
 - [让智能体操作应用功能](./features/agent/app-services.md)
 - [消息盒子](./features/agent/inbox.md)
+
+### ModxAI CLI
+
+- [概览与安装](./features/cli/overview.md)
+- [交互终端（TUI）](./features/cli/tui.md)
+- [命令参考](./features/cli/commands.md)
+- [外部智能体调用](./features/cli/external-agents.md)
+- [并行与角色委派](./features/cli/delegation.md)
+- [局域网推理](./features/cli/lan.md)
 
 ### MCP 外部工具
 
@@ -75,6 +85,14 @@
 - [模型评估](./features/training/evaluate.md)
 - [模型测试](./features/training/test.md)
 - [模型量化](./features/training/package.md)
+
+### 决策模型
+
+- [决策模型概览](./features/decision/overview.md)
+- [准备决策数据](./features/decision/data.md)
+- [训练与导出](./features/decision/training.md)
+- [决策评测与发布门禁](./features/decision/evaluation.md)
+- [加载与调用](./features/decision/usage.md)
 
 ### SD 聊天
 

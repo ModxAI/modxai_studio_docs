@@ -1,5 +1,8 @@
 # Environment Installation Guide
 
+> v1.2.2
+> 2026-12
+
 Install the environment required by a feature in Settings. Check disk space and hardware requirements first; use the troubleshooting steps below if installation fails.
 
 Open **Settings → System**. Environment dependencies and CUDA inference libraries have separate installation sections. Install what your features need.
@@ -29,9 +32,9 @@ Choose a CPU or GPU environment, then install Full, Agent, or Speech capabilitie
 
 On the welcome screen, choose **Get started** and follow the steps. You can skip the first environment install.
 
-When you install, choose Full, Agent, or Speech for the detected hardware. After an environment is installed, the install button becomes **Reinstall**.
+When you install, choose Full, Agent, or Speech for the detected hardware. Once installed, the primary action button dynamically displays **Upgrade Environment**, **Retry**, or **Reinstall** based on current status.
 
-If web search is unavailable, check the network and confirm that the Agent environment is installed. If installation is incomplete, use **Reinstall**.
+If web search is unavailable, check the network and confirm that the Agent environment is installed. If installation is incomplete, use **Retry** or **Reinstall**.
 
 ---
 
@@ -104,9 +107,11 @@ If the system does not detect a discrete GPU (only integrated GPU or no GPU):
 
 | Component | Minimum Version | Recommended Version | Download Link |
 |-----------|-----------------|---------------------|---------------|
-| NVIDIA Driver | 450.80+ | Latest stable | [NVIDIA Driver Download](https://www.nvidia.com/Download/index.aspx) |
-| CUDA Toolkit | 11.8 | 12.0-12.9 | [CUDA Download](https://developer.nvidia.com/cuda-downloads) |
+| NVIDIA Driver | 450.80+ (drivers `< 560` auto-recommend CPU runtime) | 560+ stable | [NVIDIA Driver Download](https://www.nvidia.com/Download/index.aspx) |
+| CUDA Toolkit | 11.8 | 12.0–13.0 | [CUDA Download](https://developer.nvidia.com/cuda-downloads) |
 | cuDNN (Optional) | 8.6+ | 8.9+ | [cuDNN Download](https://developer.nvidia.com/cudnn) (requires account registration) |
+
+> Note: Starting in 1.2.2, if an NVIDIA driver older than version 560 is detected, ModxAI recommends the CPU environment automatically to avoid PyTorch compatibility issues with older drivers. Update your NVIDIA driver to 560 or newer before installing the GPU training environment.
 
 ### CUDA Version Mapping
 
@@ -225,7 +230,7 @@ The following base libraries will be installed regardless of CPU or GPU environm
 
 | Library Name | Version | Purpose |
 |--------------|---------|---------|
-| transformers | 4.52+ | Hugging Face model library |
+| transformers | 5.x | Hugging Face model library |
 | sentence-transformers | 4.0+ | Vector model inference |
 | trl | 0.15+ | Reinforcement learning training |
 | peft | 0.15+ | Efficient fine-tuning (LoRA, etc.) |
@@ -237,6 +242,10 @@ The following base libraries will be installed regardless of CPU or GPU environm
 | spacy | 3.8+ | NLP processing |
 | markitdown | 0.1+ | Markdown parsing |
 | mistral_common | 1.8+ | Mistral model support |
+
+### Training Export Tools (Downloaded on Demand)
+
+Starting in 1.2.2, the GGUF conversion and quantization tools used to export fine-tuned models are downloaded automatically on demand when installing the **Full** or training environment rather than pre-bundled inside the desktop installer, keeping the base desktop installer lighter.
 
 ### Agent Environment Dependencies
 
@@ -312,6 +321,19 @@ Clicking the **Refresh** button executes the following operations:
 
 > ⚠️ **Note**: First refresh or refresh after environment changes may be slow (10-30 seconds) because verification scripts need to be executed to check versions and CUDA support status of various libraries.
 
+### Upgrade Environment & Action Button States
+
+When a new ModxAI release updates Python dependencies, ModxAI sends an **Environment Upgrade** notification. The primary button under **Settings → System** adapts automatically:
+
+| Button Label | When Displayed | Action |
+|----------|--------------|--------|
+| **Install** | No runtime environment installed yet | Downloads and installs the selected environment components |
+| **Upgrade Environment** | Installed dependencies are older than the current app baseline | Updates packages and cleans up legacy dependencies (stop active tasks first) |
+| **Retry** | Previous installation was interrupted or left incomplete | Resumes installation reusing cached downloads |
+| **Reinstall** | Environment is already installed and up to date | Cleans and performs a fresh reinstall to repair a damaged setup |
+
+On ModxAI CLI, run `modx setup --upgrade-env` to perform the same dependency upgrade.
+
 ### Install
 
 Click the **Install** button to start the installation process:
@@ -325,10 +347,10 @@ Click the **Install** button to start the installation process:
 
 ### Reinstall
 
-If environment is already installed, the install button will change to **Reinstall**:
+If the environment is already installed and up to date, the primary action button displays **Reinstall**:
 
-- Reinstall will overwrite existing environment
-- Suitable for damaged environment or need to update dependency versions
+- Cleans and reinstalls the existing environment from scratch
+- Suitable for repairing damaged environments or rebuilding dependencies cleanly
 
 ### Clean
 
@@ -393,7 +415,7 @@ Start → Prepare Portable Python → Pre-clean Check → Install Training Envir
 - Switch mirror source
 - Check network connection, ensure external network access
 - Retry after disabling VPN or proxy software
-- Click "Install" to retry, downloaded files will be reused
+- Click "Retry" or "Install", downloaded files will be reused
 
 #### 2. Installation Failed: Insufficient Disk Space
 

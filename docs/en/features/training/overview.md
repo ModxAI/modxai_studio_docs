@@ -1,7 +1,7 @@
 # Model Training
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Prepare a model and dataset, create a training task, monitor it, then evaluate, test, and export the result. Open **Self Improvement → Training** from the main menu.
 
@@ -24,12 +24,12 @@ Prepare a complete trainable model directory with configuration, weights, and a 
 
 ## Feature Overview
 
-1. In [Prepare](./prepare.md), select SFT or pretraining, enter model, data, and output paths, apply parameters, and click **Start**.
+1. In [Prepare](./prepare.md), select SFT, pretraining, or **Decision Fine-Tuning**, enter model, data, and output paths, apply parameters, and click **Start**.
 2. In [Monitor](./monitor.md), confirm the task is running and inspect loss, speed, and logs.
-3. Once training has ended and checkpoints are available, compare benchmarks in [Evaluate](./evaluate.md) and inspect your own questions in [Test](./test.md).
+3. Once training has ended and checkpoints are available, compare benchmarks in [Evaluate](./evaluate.md) (switch to **Decision Evaluation** for decision models) and inspect your own questions in [Test](./test.md).
 4. Choose a checkpoint and follow the [quantization guide](./package.md) to export GGUF.
 
-Data Processing can export DPO preference data, but this training interface has no DPO training type.
+To train lightweight decision models dedicated to fast classification and structured judgments, see [Decision Model Training & Export](../decision/training.md). Data Processing can export DPO preference data, but this training interface has no DPO training type.
 
 ## Interface Layout
 
@@ -102,3 +102,4 @@ Expand optional parameter groups as needed. Cancelling or closing the drawer doe
 - [Evaluate](./evaluate.md)
 - [Test](./test.md)
 - [Quantization guide](./package.md)
+- [Decision Model Training & Export](../decision/training.md)

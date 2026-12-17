@@ -1,14 +1,28 @@
-# Use Studio features from an agent
+# Use Studio Features from an Agent
 
-From a conversation, an agent can query or start data processing, model training, self-improvement, and scheduled tasks. It can also check progress and find results.
+> v1.2.2
+> 2026-12
 
-## Get started
+With Application Service tools enabled, an agent can query or launch data processing, model training, Recursive Self-Improvement (RSI), scheduled tasks, and decision model operations directly inside a conversation—checking background progress and results without manual switching across screens.
 
-1. In Agent Workbench, select the wrench in the header to open the main role's tool picker.
-2. Open a group such as **Data Processing** or **Scheduled Tasks**. Select read tools if you only want to look something up; enable the relevant action tools if the agent also needs to start or edit a task. Confirm the selection and return to the conversation.
-3. Describe the task, the files or preset to use, where to save the output, and whether to start now. For training runs or schedules, ask the agent to show its settings before starting if you want to review them.
-4. If the app asks you to authorize a file or confirm an action, review the scope before approving. For background tasks, check the result card in the conversation or the [Inbox](./inbox.md).
+## Getting Started
 
-Example: “List the available text processing presets. Once I've picked one, check the Markdown files in my workspace and tell me the input and output paths. Don't start processing yet.”
+1. In the Agent Workbench, click the wrench icon in the header to open tool selection for the main role or a delegated sub-role.
+2. Expand the desired category, such as **Data Processing**, **Scheduled Tasks**, or **Decision Models**. Select read tools if you only want status lookups; enable the corresponding action tools if the role should also launch jobs or update configurations, then confirm and return to chat.
+3. State the target files or preset, output folder, and whether to start immediately. Before launching long-running training jobs or modifying schedules, ask the agent to summarize its proposed parameters so you can verify them first.
+4. Review and approve any directory authorization or confirmation prompts. Once a long-running job moves to the background, follow its status from the conversation result card or the [Inbox](./inbox.md).
 
-Available actions depend on the main role's enabled tools and access to the resources. Files outside the workspace may need separate authorization. Training and self-improvement still require their own models and environment. An **Accepted** status means the request was received, not that the task finished.
+Example: *"List the available text processing presets first. After I choose one, check the input and output paths for the Markdown documents in my workspace without starting the run."*
+
+## Decision Models Tools (New in 1.2.2)
+
+Expand the **Decision Models** tool category to enable any of the following tools (see [Loading & Invocation](../decision/usage.md) for complete workflows):
+
+| Tool | Type | Purpose |
+| --- | --- | --- |
+| **Find Decision Models** | Read | Inspect registered decision models in Model Center, load status, and bound judgment rules |
+| **Run Decision Judgment** | Read | Evaluate plain text or JSON payloads against a decision model (auto-loads on demand if unloaded), returning structured answers and confidence scores |
+| **Start Decision Evaluation** | Action | Launch a test-set evaluation pass and check results against release gate thresholds |
+| **Get Evaluation Results** | Read | Inspect evaluation progress, accuracy and latency metrics, gate pass/fail status, and error summaries |
+
+Note: Available actions depend on the role's enabled tool scope and directory permissions; training and RSI runs still require their corresponding local runtime environments and models. An **Accepted** status indicates the background job was queued, not that execution has finished.

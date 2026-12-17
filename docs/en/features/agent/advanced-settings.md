@@ -1,7 +1,7 @@
 # Advanced Settings
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Advanced settings allow fine-tuning the agent's behavior strategies. All parameters have reasonable defaults and generally do not need modification. Advanced users can adjust them as needed.
 
@@ -20,6 +20,7 @@ Open **Runtime Settings** (gear icon) at the top right of the agent page.
 - [Context Compression](#context-compression)
 - [Evaluate Node](#evaluate-node)
 - [Security](#security)
+- [Agent Questions & Declining Answers](#agent-questions--declining-answers)
 
 ---
 
@@ -50,7 +51,9 @@ Advanced parameters are grouped into 10 categories, displayed as collapsible pan
 | Page Content Limit | 5000 | 1000 ~ 100000 chars | Maximum character count when extracting content from web pages, browsers, and crawlers. |
 | Default Page Lines | 100 | 50 ~ 5000 lines | Default lines per page when reading files. |
 | Repeated Output Threshold | 20 | 1 ~ 200 | How many consecutive identical tool outputs before protective mechanism is triggered. |
-| Repeated Call Threshold | 50 | 1 ~ 100 | Maximum consecutive identical tool calls before execution is paused. |
+| Repeated Call Threshold | 50 | 1 ~ 100 | Maximum consecutive identical tool calls before loop-recovery protection is triggered. |
+
+When repeated-call or no-progress protection triggers, ModxAI first prompts the model to adjust its strategy. If retries still make no progress, delegated sub-roles and unattended background runs stop automatically and report completed progress, while foreground sessions pause for confirmation. See [Task Delegation & Background Tasks](./delegation.md).
 
 ---
 
@@ -146,6 +149,8 @@ Context compression parameters control when conversation history triggers compre
 
 ## Evaluate Node
 
+> Starting in 1.2.2, newly created sessions and configs disable the Evaluation Role by default (existing saved presets retain their setting). When enabled manually, the retry limit below applies.
+
 | Parameter | Default | Range | Description |
 |-----------|---------|-------|-------------|
 | Evaluate Retry Limit | 2 | 0 ~ 8 | Maximum retries when the evaluate role is unsatisfied with the response. Exceeding this will output the current result directly. |
@@ -161,6 +166,16 @@ Context compression parameters control when conversation history triggers compre
 - **Format**: Separate multiple commands with commas or newlines.
 
 The default blacklist includes `rm`, `del`, `format`, `shutdown`, `taskkill`, and other common dangerous commands. You can add or remove entries as needed.
+
+---
+
+## Agent Questions & Declining Answers
+
+When an agent needs human input mid-task, it opens a **Decision Needed** clarifying-question dialog. Starting in 1.2.2, if you prefer not to answer and want the agent to proceed using its own judgment, you can decline the question directly:
+
+- Click the top-right close button, press `Esc`, or click **Cancel** at the bottom of the dialog.
+- The UI marks the prompt **Declined**, and the agent adjusts its next steps automatically without stalling the conversation.
+- In unattended runs such as scheduled tasks, clarifying questions are skipped automatically so downstream schedules are never blocked.
 
 ---
 

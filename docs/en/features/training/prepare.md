@@ -1,9 +1,9 @@
 # Preparation Module Guide
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
-Use **Self Improvement → Training → Prepare** to create an SFT (supervised fine-tuning) or pretraining task, configure its model, data, and output location, and start training.
+Use **Self Improvement → Training → Prepare** to create an SFT (supervised fine-tuning), pretraining, or **Decision Fine-Tuning** task, configure its model, data, and output location, and start training.
 
 ## Contents
 
@@ -42,7 +42,7 @@ Training supports CPU and NVIDIA CUDA. **Auto** uses CUDA when available and oth
 
 1. Open **Self Improvement → Training → Prepare** and choose **New Task** in task management.
 2. Keep the generated name or enter a name that identifies the experiment.
-3. Select the training type, a matching parameter template, and the device. The available training types are SFT and pretraining, not DPO.
+3. Select the training type, a matching parameter template, and the device. The available training types are SFT, pretraining, and **Decision Fine-Tuning** (not DPO). **Decision Fine-Tuning** supports local Qwen3.5 family base models—see [Decision Model Training & Export](../decision/training.md).
 4. Open **Parameter configuration** and set the training data file, model directory, and output directory. The file button beside the model path selects a file inside the model directory and fills in its parent directory.
 5. Adjust parameters as needed and click **Apply** at the bottom of the drawer. For a first run, start from a template and use a small dataset to check the workflow.
 6. Click **Start**. If a parameter, file, or environment check fails, address the reported issue and try again.

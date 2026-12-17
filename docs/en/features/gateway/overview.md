@@ -1,7 +1,7 @@
 # External Access
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Use **External Access** to let Telegram, Discord, DingTalk, or Feishu bots call the local agent, or to call the gateway HTTP API from this machine or the LAN. See [HTTP API](#http-api).
 
@@ -235,7 +235,17 @@ The "More Settings" panel contains:
 2. Create an Access Key and start the gateway using the connection instructions on that page. HTTPS is optional.
 3. Call the HTTP API with the curl, Python, or Node example on that page.
 
-`127.0.0.1` accepts only this computer. `0.0.0.0` opens the LAN. Do not publish that port on the public internet. There is no separate command-line installer.
+`127.0.0.1` accepts only this computer. `0.0.0.0` opens the LAN. Do not publish that port on the public internet. If you want to chat directly in your terminal or integrate command-line scripts, see [ModxAI CLI](../cli/overview.md).
+
+### New Gateway Endpoints in 1.2.2
+
+The following HTTP endpoints are available to callers authenticated with the Access Key generated on the External Access page:
+
+| Purpose | Method & Path | Description |
+|------|------------|----------------|
+| Query session context capacity | `GET /v1/sessions/{session_id}/context` | Returns the session's context window size, used and remaining tokens, and remaining percentage (or `null` before context initialization). |
+| Mid-run supplementary instruction | `POST /v1/runs/{run_id}/steer` | Sends supplementary instructions to an active run (requires an `Idempotency-Key` header, non-empty `content`, and optional uploaded `files` IDs). |
+| Respond to or decline questions | `POST /v1/runs/{run_id}/responses` | Responds to an agent pause or clarifying question (`action` accepts `answer`, `continue`, or `reject` to skip answering; high-risk tool approvals still require admin approval). |
 
 ---
 

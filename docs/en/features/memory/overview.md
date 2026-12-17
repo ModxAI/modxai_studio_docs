@@ -1,7 +1,7 @@
 # Memory Management
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Memory management provides a unified view for reviewing and managing the **long-term memory** accumulated by the agent during execution, as well as manually **bookmarked** Q&A entries. You can preview, edit, archive, delete, or export memories as data formats suitable for training or knowledge base use.
 
@@ -10,6 +10,7 @@ Expand **More** in the main menu and choose **Memories**.
 ## Table of Contents
 
 - [Memory Sources & Categories](#memory-sources--categories)
+- [Workspace Isolation & Retrieval](#workspace-isolation--retrieval)
 - [Browse & Filter](#browse--filter)
 - [View Memory Details](#view-memory-details)
 - [Edit Memory](#edit-memory)
@@ -33,6 +34,18 @@ The list uses three categories:
 ### Memory Types
 
 The list types are: summary, insight, task result, context, daily note, and bookmarked Q&A.
+
+---
+
+## Workspace Isolation & Retrieval
+
+Version 1.2.2 upgrades memory scoping, retrieval ranking, and scheduled curation automatically—no manual toggle is required:
+
+- **Workspace Isolation**: Newly saved and automatically curated memories bind to the active workspace by default. When you switch between projects, the agent prioritizes memories from the current workspace so project-specific rules do not bleed across repositories (unbound general memories and legacy entries remain available globally).
+- **Balanced Keyword & Historical Recall**: Retrieval ranks entries by keyword relevance, provenance, and usage frequency rather than favoring only the newest items, surfacing older critical lessons whenever they match the active task.
+- **Recent Session Relevance Filtering**: When linking recent 24-hour task history, ModxAI filters for conversations relevant to the active workspace and goal while excluding unrelated casual chats to conserve context capacity (manually selected historical sessions are still included in full).
+- **New-Session Summary Injection**: On new sessions and after context compaction, ModxAI injects a concise summary of key precautions and frequently used memory indices from turn one.
+- **Scheduled Curation & Archival**: Scheduled **Memory Curation** runs cross-check original transcripts to correct outdated details and archive fragmented entries once merged; manually edited or bookmarked entries are never overwritten automatically.
 
 ---
 

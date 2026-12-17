@@ -1,6 +1,31 @@
 # Frequently Asked Questions
 
-This page summarizes common issues and solutions encountered while using ModxAI Studio.
+> v1.2.2
+> 2026-12
+
+This page summarizes common questions and solutions encountered while using ModxAI.
+
+---
+
+## Platforms & CLI
+
+### Can I use ModxAI on Mac?
+
+Yes. ModxAI 1.2.2 provides **ModxAI CLI** (`modx`), a standalone command-line tool for **Mac (M-series)** that supports interactive terminal chat as well as direct invocation from automation scripts and external agents. Open Terminal and run:
+
+```sh
+curl -fsSL https://releases.modxai.net/cli/install.sh | sh
+```
+
+Add `~/.local/bin` to your `PATH` when prompted. Run `modx update` to upgrade, or re-run the installer with `-s -- --uninstall` to remove program files while preserving local sessions and settings. The macOS desktop app is coming soon. See [ModxAI CLI Overview](./features/cli/overview.md).
+
+### Are Intel Macs supported? What about Linux and Windows CLIs?
+
+Intel Macs are not supported; the macOS CLI currently supports Apple Silicon (M-series chips) only. Version 1.2.2 ships the Windows desktop app (Windows 10/11 64-bit) and the macOS CLI; the macOS desktop app, Linux ARM64 desktop and CLI builds, and the Windows CLI are in final pre-release testing.
+
+### Do the CLI and desktop app share data?
+
+Chat sessions, local databases, presets, and API credentials are isolated so CLI runs never overwrite desktop state. However, the managed Python runtime and inference acceleration libraries are shared automatically to avoid multi-gigabyte duplicate downloads. Existing GGUF model files on disk can also be shared directly in place via `modx model register <model_path>` without copying files.
 
 ---
 
@@ -65,7 +90,7 @@ LoRA must match the base model architecture. Ensure:
 ### How many models can be loaded at the same time?
 
 - **Same category**: Only one base model can be loaded per category.
-- **Different categories**: Chat, Embedding, Rerank, SD, TTS, and STT models can be loaded simultaneously.
+- **Different categories**: Chat, Decision, Embedding, Rerank, SD, TTS, and STT models can be loaded simultaneously.
 - **Special restriction**: Chat and Multimodal models cannot be loaded at the same time.
 
 ### What is the difference between HF Transformers and GGUF models?
@@ -114,6 +139,10 @@ Prefer a model with good instruction-following and tool-calling capabilities tha
 ### What if web search is unavailable?
 
 Check the network and proxy, then confirm that the Agent environment is installed in **Settings → System → Environment Configuration**. Use **Reinstall** if needed. Also check the selected search source in [Advanced Settings](./features/agent/advanced-settings.md).
+
+### What if the agent asks a clarifying question mid-run and I don't want to answer?
+
+Starting in 1.2.2, when a **Decision Needed** question dialog appears, click the close button, press `Esc`, or click **Cancel** to decline the question. The prompt is marked **Declined**, and the agent adjusts its next steps automatically without stalling the conversation.
 
 ### Is agent data secure?
 
@@ -307,7 +336,11 @@ Common solutions:
 - **Switch mirror source**: Users in China should select Alibaba Cloud or Tencent Cloud.
 - **Check disk space**: Check the [space requirements](./features/settings/environment.md#storage-location-and-space-requirements) for the environment you selected.
 - **Check network**: Ensure access to the download source.
-- **Retry installation**: Click the "Reinstall" button.
+- **Retry installation**: Click the "Retry" or "Reinstall" button.
+
+### Why am I prompted to "Upgrade Environment" or recommended CPU after updating to 1.2.2?
+
+Version 1.2.2 updates Python runtime dependencies. Existing users can open **Settings → System** and click **Upgrade Environment** once to update packages and clean up legacy dependencies automatically (on CLI, run `modx setup --upgrade-env`). In addition, if an NVIDIA GPU driver older than version 560 is detected, ModxAI recommends the CPU runtime automatically to avoid compatibility issues; update your NVIDIA driver to 560 or newer before installing the GPU training runtime.
 
 ### Which environment should I choose: CPU or GPU?
 

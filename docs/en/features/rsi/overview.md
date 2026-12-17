@@ -1,7 +1,7 @@
 # RSI Self Improvement
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 RSI tests and revises a system prompt or Skill against a set of tasks. Review the original answers, round results, and evaluation evidence, then choose a version to keep.
 
@@ -15,7 +15,7 @@ Open **Self Improvement** in the left navigation. The workflow is **Configure â†
 | **Skill** | Skill instructions and supporting text files | **Agent** |
 | **Both** | A system prompt and Skill tested together as one solution | **Agent** |
 
-The **Teacher Model** defines criteria, proposes revisions, and evaluates results. The **Student Model**, or student agent, performs the tasks. Both roles can use the local models or online connections available in the interface.
+The **Teacher Model** defines criteria, proposes revisions, and evaluates results. The **Student Model**, or student agent, performs the tasks. Both roles can use the local models or online connections available in the interface. To complement subjective teacher grading with explicit rule-based scoring, you can also attach a local [Decision Model](../decision/overview.md) as an **Objective Judge** in task configurationâ€”see [Configure and Start a Run](./configure.md).
 
 RSI saves prompts and Skill files. To update model weights, use [Model Training](../training/overview.md).
 

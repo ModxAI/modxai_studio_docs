@@ -1,6 +1,15 @@
 # 快速开始
 
-按下面的步骤完成第一次本地对话。安装路径示例使用 Windows 写法。
+> v1.2.2
+> 2026-12
+
+按下面的步骤在 Windows 桌面版（ModxAI Studio，Windows 10/11 64 位）完成第一次本地对话。
+
+如果你使用的是 **Mac（M 系列芯片）**，可以直接安装命令行版 **ModxAI CLI**（`modx`）。打开终端运行以下命令，安装完成后将 `~/.local/bin` 加入 `PATH` 即可开始对话，完整步骤见 [ModxAI CLI 概览](../features/cli/overview.md)：
+
+```sh
+curl -fsSL https://releases.modxai.net/cli/install.sh | sh
+```
 
 ---
 
@@ -68,6 +77,9 @@
 | 功能 | 说明 | 文档 |
 |------|------|------|
 | **智能体** | 让 AI 自主执行任务：网页搜索、文件操作、终端命令 | [智能体](../features/agent/overview.md) |
+| **任务委派** | 主角色将子任务分给多个子角色在后台并行推进，支持中途纠偏与单独取消 | [任务委派](../features/agent/delegation.md) |
+| **ModxAI CLI** | 在 Mac 终端中直接对话，或交由自动化脚本与外部智能体调用 | [ModxAI CLI](../features/cli/overview.md) |
+| **决策模型** | 用轻量小模型快速完成分类、筛选与打分判断，和大模型高低搭配 | [决策模型](../features/decision/overview.md) |
 | **工作区** | 预览智能体读写的文件、跨会话笔记、关联历史任务 | [工作区浏览器](../features/agent/workspace.md) |
 | **记忆** | 查看、编辑并导出长期记忆 | [记忆管理](../features/memory/overview.md) |
 | **定时任务** | 按计划运行智能体、整理记忆、处理数据、训练或改进提示词和 Skill | [定时任务](../features/scheduler/overview.md) |

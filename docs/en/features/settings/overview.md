@@ -1,5 +1,8 @@
 # Global Settings
 
+> v1.2.2
+> 2026-12
+
 Use Settings to install environments, adjust app options, change the theme, and check for updates.
 
 ## Table of Contents
@@ -94,7 +97,11 @@ The system checks whether the following requirements are met:
 | **Mirror Source Selection** | Official (pypi.org) / Alibaba Cloud / Tencent Cloud; select based on your region's network conditions |
 | **Refresh** | Re-detect environment status |
 | **Clean** | Remove installed environment dependencies |
-| **Install / Reinstall** | Start installation or reinstall environment |
+| **Install / Upgrade Environment / Retry / Reinstall** | Adapts automatically to current status: **Install** when not installed, **Upgrade Environment** when dependencies have updates, **Retry** after an incomplete run, and **Reinstall** when already up to date |
+
+When a new release updates runtime dependencies, ModxAI sends an **Environment Upgrade** notification. Click **Upgrade Environment** to update packages and clean up legacy dependencies automatically (stop any active tasks before upgrading).
+
+When an NVIDIA GPU driver older than version 560 is detected, ModxAI recommends the CPU environment automatically for stability.
 
 ### Installation Process
 
@@ -130,12 +137,22 @@ Choose the agent’s default **Queue / Steer** mode separately under **Settings 
 
 ### Select Language
 
-| Option | Description |
-|--------|-------------|
-| English | English interface |
-| 中文 (简体) | Simplified Chinese interface |
+ModxAI Studio 1.2.2 supports 10 desktop interface languages:
 
-After switching languages, the entire application interface updates immediately to the corresponding language.
+| Option | Language |
+|--------|-------------|
+| English | English |
+| 中文 (简体) | Simplified Chinese |
+| 中文 (繁體) | Traditional Chinese |
+| 日本語 | Japanese |
+| 한국어 | Korean |
+| Deutsch | German |
+| Français | French |
+| Español | Spanish |
+| Português (Brasil) | Brazilian Portuguese |
+| Русский | Russian |
+
+Switching takes effect immediately across the application UI and system tray menu. ModxAI CLI currently supports 5 interface languages: English, Simplified Chinese, Traditional Chinese, Japanese, and Korean.
 
 ### Close Behavior
 

@@ -1,5 +1,8 @@
 # Configure and Start a Run
 
+> v1.2.2
+> 2026-12
+
 Choose models and an improvement goal, then test each version against the same set of tasks.
 
 ## Prerequisites
@@ -23,6 +26,21 @@ Choose models and an improvement goal, then test each version against the same s
 9. Review **Stopping Rules** and click **Start** at the top right.
 
 An agent run with an online teacher requires **Share tool records and file content with the online model for grading**. Check that the task material can be sent to the selected service. The student agent's own online models and external tools may also transmit content they process.
+
+## Attach an Objective Judge (Optional)
+
+A generative teacher LLM may occasionally reward fluent phrasing while overlooking strict formatting or compliance rules. If you have registered a rule-bound [Decision Model](../decision/usage.md), expand **Objective Judge** in task configuration to score each round alongside the teacher:
+
+| Setting | Description |
+| --- | --- |
+| **Decision Model** | Select a decision model registered in Model Center |
+| **Evaluation Task** | Select the judgment task from the model's bound schema |
+| **Input Scope** | Evaluate **Student Answer Only** (default) or **Tool Evidence & Answer** |
+| **Objective Score Weight** | Share of the composite score assigned to the decision model (`0–1`, default `0.5` for an equal 50/50 blend) |
+| **Scoring Rules** | Click **Add Rule** to define expected answers, weights, and whether each rule acts as a **Hard Gate** |
+| **Failed Gate Cap** | Maximum composite score allowed (`0–100`, default `0`) whenever any **Hard Gate** fails |
+
+When enabled, the decision model evaluates each round independently; uncertain-record logging pauses automatically during RSI scoring so evaluation items never pollute operational logs.
 
 ## Set stopping rules
 

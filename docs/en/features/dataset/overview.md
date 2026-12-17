@@ -1,5 +1,8 @@
 # Data Processing
 
+> v1.2.2
+> 2026-12
+
 Turn documents, code, or audio into training data, knowledge bases, or transcripts. Choose a data type, then configure the processing steps and output directory.
 
 Open the **Self Improvement** submenu and choose **Dataset**.
@@ -73,8 +76,15 @@ Used to generate supervised fine-tuning training data, supporting three source d
 
 **Structured Dataset** (file type "JSON"):
 - Supported formats: JSON, JSONL
-- Map fields for the training format: instruction, input, and output for SFT; text for pretraining; prompt, chosen response, and rejected response for DPO. See [SFT Data Processing](./sft.md) for fields and examples.
-- Output format: Standardized JSONL. The export format can be SFT (`sft_chatml`), pretraining (`pretrain`), or DPO (`dpo`). Field mapping is described in [SFT Data Processing](./sft.md).
+- Map fields for the training format: instruction, input, and output for SFT; text for pretraining; prompt, chosen response, and rejected response for DPO; or **Decision Data** for decision models. See [SFT Data Processing](./sft.md) and [Preparing Decision Data](../decision/data.md) for fields and examples.
+- Output format: Standardized JSONL. The export format can be SFT (`sft_chatml`), pretraining (`pretrain`), DPO (`dpo`), or **Decision Data**.
+
+### Decision Dataset
+
+Used to prepare `train`, `eval`, and `test` splits for [Decision Models](../decision/overview.md):
+
+- Supports importing pre-labeled JSON/JSONL records as **Decision Data** directly, or selecting **Decision Labeling** in Step 4 (AI Synthesis) paired with **Decision Data** export to batch-label raw documents against **Decision Rules**.
+- See [Preparing Decision Data](../decision/data.md) for step-by-step setup.
 
 ### RAG Dataset
 
@@ -184,7 +194,7 @@ Steps can produce several intermediate files; `opt{N}_dataset.jsonl` is not a un
 
 ### Output Format Selection
 
-Structured JSON uses the page's Training Format selection. Unstructured text uses export settings in the selected processing steps. SFT, pretraining, and DPO samples can be exported; see [SFT Data Processing](./sft.md) for file purposes and current training support.
+Structured JSON uses the page's Training Format selection. Unstructured text uses export settings in the selected processing steps. SFT, pretraining, DPO, and Decision Data samples can be exported; see [SFT Data Processing](./sft.md) and [Preparing Decision Data](../decision/data.md) for file purposes and current training support.
 
 ---
 
@@ -282,5 +292,6 @@ A: AI nodes need to call AI models for inference, and processing speed depends o
 ## Subsequent Documentation
 
 - [SFT Data Processing](./sft.md) - Detailed guide for SFT text data processing.
+- [Preparing Decision Data](../decision/data.md) - Decision rules configuration and decision training data preparation.
 - [RAG Data Processing](./rag.md) - Detailed guide for RAG knowledge base generation.
 - [Audio to Text](./audio2text.md) - Detailed guide for audio transcription function.

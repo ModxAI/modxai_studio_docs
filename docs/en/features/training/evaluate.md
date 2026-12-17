@@ -1,9 +1,9 @@
 # Training Evaluation Guide
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
-Use **Self Improvement → Training → Evaluate** to compare the base model and checkpoints on fixed benchmarks, inspect scores and individual answers, and keep evaluation history.
+The top of **Self Improvement → Training → Evaluate** offers two modes: **General Benchmarks** and **Decision Evaluation**. This page covers **General Benchmarks**, which compares base models and checkpoints on fixed benchmarks to inspect scores and individual answers. To verify a decision model against a held-out test set and configure release gates, switch to **Decision Evaluation**—see [Decision Evaluation & Release Gate](../decision/evaluation.md).
 
 ## Contents
 
