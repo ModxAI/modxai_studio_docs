@@ -1,7 +1,7 @@
 # MCP External Tools
 
-> v1.1.12
-> 2026-11
+> v1.2.2
+> 2026-12
 
 MCP connects external tools to agents, such as reading project information, looking up online documentation, or running a local program.
 
@@ -34,3 +34,7 @@ Open **Settings → MCP**.
 - Conversations connected to the same backend share service settings. Check whether other conversations depend on a service before editing, stopping, or deleting it.
 
 MCP lets an agent call external tools. [External Access](../gateway/overview.md) lets external apps call ModxAI. Their connection methods and credentials are different.
+
+## CLI Management & Reverse Integration
+
+When using [ModxAI CLI](../cli/overview.md), you can also manage external MCP services headlessly via the `modx mcp` subcommand (add, test, authorize, or enable/disable), or expose local ModxAI capabilities as an MCP server for external agent clients via `modx mcp-serve`. See [External Agent Integration](../cli/external-agents.md).

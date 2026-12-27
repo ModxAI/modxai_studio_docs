@@ -3,7 +3,7 @@
 # ModxAI Studio
 <a id="modxai-studio"></a>
 
-ModxAI Studio is a desktop app for running local AI models, chatting, using agents, preparing datasets, and training models. This repository contains the user guide. See the version and platform at the end of the [Introduction](docs/en/getting-started/introduction.md).
+ModxAI Studio is a local-first AI application for running local models, chatting, executing agent tasks, preparing datasets, and training models, paired with the standalone command-line tool ModxAI CLI. This repository contains the user guide. See the applicable version at the end of the [Introduction](docs/en/getting-started/introduction.md).
 
 ## Start here
 
@@ -19,6 +19,8 @@ Check the download page for available installers. Model, training, and image-gen
 | --- | --- |
 | Chat with a model, ask about images, or use a knowledge base | [AI Chat](docs/en/features/chat/overview.md) |
 | Ask an agent to browse the web, work with files, or run commands | [Agent Workbench](docs/en/features/agent/overview.md) |
+| Split complex work across parallel delegated sub-roles | [Task Delegation](docs/en/features/agent/delegation.md) |
+| Use the terminal TUI, direct CLI chat, or script/MCP automation | [ModxAI CLI](docs/en/features/cli/overview.md) |
 | Use an agent to start or monitor Studio tasks | [Application tasks](docs/en/features/agent/app-services.md) |
 | Find task notices and pending approvals | [Inbox](docs/en/features/agent/inbox.md) |
 | Analyze a code repository and export datasets | [Code Analysis](docs/en/features/dataset/code.md) |
@@ -30,6 +32,7 @@ Check the download page for available installers. Model, training, and image-gen
 | Prepare training data or a knowledge base, or transcribe audio | [Data Processing](docs/en/features/dataset/overview.md) |
 | Test and improve a prompt or Skill against your own tasks | [RSI Self Improvement](docs/en/features/rsi/overview.md) |
 | Fine-tune a model, evaluate checkpoints, or export GGUF | [Training](docs/en/features/training/overview.md) |
+| Train and run fast Yes/No, choice, or scoring decision models | [Decision Models](docs/en/features/decision/overview.md) |
 | Generate images or videos | [SD Chat](docs/en/features/sdchat/overview.md) |
 | Turn text into speech | [Speech Synthesis](docs/en/features/tts/overview.md) |
 
@@ -61,7 +64,7 @@ ModxAI Studio is built on open-source projects, including [PyTorch](https://gith
 
 # ModxAI Studio（中文）
 
-ModxAI Studio 是一款桌面应用，用于运行本地 AI 模型、对话、执行智能体任务、处理数据和训练模型。本仓库提供用户操作指南。适用版本和平台见[简介](docs/zh/getting-started/introduction.md)末尾。
+ModxAI Studio 是一款本地优先的 AI 应用，用于运行本地模型、对话、执行智能体任务、处理数据和训练模型，并配套提供独立命令行工具 ModxAI CLI。本仓库提供用户操作指南。适用版本见[简介](docs/zh/getting-started/introduction.md)末尾。
 
 ## 开始使用
 
@@ -77,6 +80,8 @@ ModxAI Studio 是一款桌面应用，用于运行本地 AI 模型、对话、�
 | --- | --- |
 | 与模型对话、识别图片或基于知识库问答 | [AI 对话](docs/zh/features/chat/overview.md) |
 | 让智能体浏览网页、处理文件或执行命令 | [智能体工作台](docs/zh/features/agent/overview.md) |
+| 将复杂任务委派给多个子角色在后台并行推进 | [任务委派](docs/zh/features/agent/delegation.md) |
+| 在终端交互对话，或通过脚本与 MCP 调用本地能力 | [ModxAI CLI](docs/zh/features/cli/overview.md) |
 | 用智能体启动或跟踪应用任务 | [应用任务](docs/zh/features/agent/app-services.md) |
 | 查看任务通知和待审批事项 | [消息盒子](docs/zh/features/agent/inbox.md) |
 | 分析代码仓库并导出数据集 | [代码分析](docs/zh/features/dataset/code.md) |
@@ -88,6 +93,7 @@ ModxAI Studio 是一款桌面应用，用于运行本地 AI 模型、对话、�
 | 准备训练数据、创建知识库或转录音频 | [数据处理](docs/zh/features/dataset/overview.md) |
 | 用自己的任务测试并改进提示词或 Skill | [RSI 自我改进](docs/zh/features/rsi/overview.md) |
 | 微调模型、评估检查点或导出 GGUF | [模型训练](docs/zh/features/training/overview.md) |
+| 训练并调用轻量是非、单选与打分决策模型 | [决策模型](docs/zh/features/decision/overview.md) |
 | 生成图像或视频 | [SD 聊天](docs/zh/features/sdchat/overview.md) |
 | 将文字转为语音 | [语音合成](docs/zh/features/tts/overview.md) |
 

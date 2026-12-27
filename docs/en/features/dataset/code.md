@@ -1,12 +1,15 @@
 # Code Analysis (CODE)
 
+> v1.2.2
+> 2026-12
+
 Analyze a local code repository and save the results for reuse. Review which files parsed successfully, then export data for a knowledge base, pretraining, supervised fine-tuning (SFT), or further processing.
 
 ## Analyze a repository
 
 1. In **Settings → System → Environment Management**, install **Code Analysis**. If the app still reports that parsing resources are unavailable, follow the prompt to install **All(Recommend)**. To generate SFT question-and-answer pairs, also prepare a local chat model in the Model Center.
 2. Go to **Self Improvement → Dataset → CODE → Data source**. Choose the source folder and where to save analysis results. Use separate folders for source and output.
-3. To skip build directories or generated files, add one rule per line under **Exclude Files or Folders**, such as `build/` or `*.min.js`.
+3. Common directories such as `.git`, `node_modules`, `dist`, `build`, `__pycache__`, and `.venv` are excluded by default. To skip additional generated files, add one rule per line under **Exclude Files or Folders** (for example, `*.min.js`).
 4. Select **Start Analysis**. When it finishes, open **Review analysis** and check the parsed count, languages, and file statuses.
 
 ## Review and reuse results

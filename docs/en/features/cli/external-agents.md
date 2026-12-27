@@ -14,9 +14,11 @@ External invocations run without launching the desktop GUI and are not locked in
 - Chain dataset curation, LoRA or decision-model fine-tuning, RSI evaluation, and scheduled jobs programmatically via `modx service`.
 - Attach ModxAI as a persistent local capability layer for external clients over standard MCP (`stdio`) or JSON-RPC 2.0.
 
-## One-Shot Execution (`modx exec`)
+## One-Shot Execution (`modx exec` and `modx chat`)
 
-For shell scripts and automated pipelines, `modx exec` is the most direct interface:
+Shell scripts and automated pipelines support two one-shot entrypoints: use `modx exec` when the model needs autonomous tool calls, workspace file access, or JSON Schema output validation; use `modx chat` for lightweight direct Q&A or knowledge-base replies without an agent tool loop (also supports `--session`, `--kb`, `--output-format {text,json,stream-json}`, and `-o`).
+
+Common automation output flags for `modx exec`:
 
 - `--output-format json`: Emit a single structured JSON response upon completion.
 - `--output-format stream-json`: Stream line-delimited JSONL status, tool-call, and completion events in real time.
@@ -65,7 +67,7 @@ Append `--attach <relative_path>` to attach workspace reference files alongside 
 In `--mode ask`, when a run pauses for tool approval or asks a clarifying question, `modx exec` or `modx run watch` returns exit code `6`. Extract `run_id` and `interaction_id` from the JSON output and respond with `modx run respond`:
 
 ```sh
-# Approve a pending tool operation
+# Approve a pending tool operation (replace approve with approve_with_network to allow network access for that command once)
 modx run respond <run_id> --interaction <interaction_id> --action approve
 
 # Answer a multiple-choice clarifying question
@@ -97,8 +99,8 @@ For state-changing operations such as creating tasks or starting training runs, 
 
 ## Persistent Transports: MCP and JSON-RPC
 
-- **`modx mcp-serve`**: Connects ModxAI to MCP-compatible external clients (such as Claude Code) over standard MCP `stdio`.
-- **`modx rpc`**: Starts a persistent JSON-RPC 2.0 server over `stdio` for custom orchestrators consuming streaming events (add `--allow-any-workspace` when cross-workspace operation is needed).
+- **`modx mcp-serve`**: Connects ModxAI to MCP-compatible external clients (such as Claude Code) over standard MCP `stdio`, exposing agent run tools, application service tools, and direct chat tools (`chat_send`, `chat_get`, `chat_stop`, `chat_session_*`).
+- **`modx rpc`**: Starts a persistent JSON-RPC 2.0 server over `stdio` covering `run.*`, `session.*`, `chat.*`, `model.*`, and `service.*` methods for custom orchestrators consuming streaming events (add `--allow-any-workspace` when cross-workspace operation is needed).
 
 ### Sample MCP Client Configuration
 
@@ -123,7 +125,7 @@ Add the following entry to your project `.mcp.json` or your client's `mcpServers
 }
 ```
 
-If your MCP client launches subprocesses without loading your shell `PATH`, set `"command"` to the full path `"/Users/<username>/.local/bin/modx"`.
+If your MCP client launches subprocesses without loading your system `PATH`, set `"command"` to the actual absolute path of the `modx` executable (see [ModxAI CLI Overview & Installation](./overview.md#default-directory-layout) for platform default paths).
 
 Key startup flags:
 

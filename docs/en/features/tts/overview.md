@@ -1,5 +1,8 @@
 # TTS Speech Synthesis
 
+> v1.2.2
+> 2026-12
+
 Turn text into speech with a local TTS model, and choose a voice and speaking speed.
 
 Open the **Agent** submenu and choose **Audio**.
@@ -38,8 +41,8 @@ TTS uses Kokoro series models for speech synthesis. Before using, ensure:
 >   - Installing GPU environment is recommended for best performance
 >
 > - **AMD Graphics Cards (Limited)**:
->   - Windows platform AMD GPU does not support TTS inference acceleration
->   - AMD users need to use CPU mode for inference
+>   - AMD GPU inference acceleration is not currently supported for TTS
+>   - AMD GPU users can run inference in CPU mode
 >
 > - **CPU Mode**:
 >   - Pure CPU inference is supported but relatively slower
@@ -55,7 +58,7 @@ TTS (Text-to-Speech) is a dedicated text-to-speech module that supports:
 - **Multiple Voice Selection**: Provides multiple preset voices to choose from
 - **Speed Adjustment**: Can adjust speech playback speed
 - **Automatic Language Detection**: Automatically identifies language based on input text
-- **Conversational Interaction**: Supports multiple generations for easy comparison of different parameter effects
+- **Conversational Interaction & Live Progress**: Supports multi-turn generation with real-time synthesis progress for comparing voices and speaking speeds (to batch-transcribe existing audio files into text, use [Data Processing → Audio to Text](../dataset/audio2text.md))
 
 ---
 

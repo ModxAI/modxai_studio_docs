@@ -25,13 +25,13 @@ For a Skill, select a round and file in **Compare** or **Export**, then select *
 - An excerpt warning means grading used only part of the evidence. If no valid comparison completed, existing content is still available but needs separate verification.
 - Scores should not be treated as a direct ranking across changes to models, parameters, tasks, material, or environment.
 
-### Viewing Objective Judge Results (Dual-Score Gate)
+### Viewing Objective Judge Review Results
 
-When **Objective Judge** is enabled for a run, the results view displays an additional **Dual-Score Gate** panel:
+When **Objective Judge** is enabled for a run, the results view displays a **Review Results** summary panel:
 
-- Displays **Blended Total Score**, **Teacher Score**, and **Objective Decision Score** side by side so you can compare qualitative teacher grading against rule compliance at a glance.
-- Badges gate compliance directly (**Hard Gate Passed** or **Hard Gate Failed**); expand **Objective Rule Details** to inspect the predicted answer, expected answer, and confidence score for every rule item.
-- If any **Hard Gate** fails, that round's total score is capped at the configured **Failed Gate Cap**, preventing it from triggering early target-score stopping or being selected as the recommended solution.
+- Displays **Blended Total Score**, **Teacher Score**, and **Objective Decision Score** side by side so you can compare qualitative teacher grading against objective rule scores at a glance.
+- Shows required-rule status directly (**Required Rules Passed**, **Veto Triggered — Round Not Adopted**, or **Pending Objective Judgment**, with failing rules tagged `Failed: {rule_id}`); expand **Objective Rule Details** to inspect the predicted answer, expected answer, confidence score, and per-rule score for every item.
+- Whenever any **Veto** rule fails, that round is not adopted as the recommended solution, cannot trigger early target-score stopping, and its blended score is capped at the configured **Score Cap**.
 
 ## Copy or export
 
@@ -51,7 +51,7 @@ Wait for the run to finish if its status is Running or Stopping.
 | Skill | A subdirectory named after the Skill, containing `SKILL.md`, supporting text, and preserved original resources |
 | Both | `prompt.txt` and the Skill subdirectory |
 
-Choose the **parent directory**. For example, exporting `support-guide` into `D:\RSI-exports` creates a `support-guide` subdirectory there. Do not select another `support-guide` subdirectory unless you intend that extra nesting.
+Choose the **parent directory**. For example, exporting `support-guide` into `/path/to/RSI-exports` creates a `support-guide` subdirectory there. Do not select another `support-guide` subdirectory unless you intend that extra nesting.
 
 ## Edits and overwrites
 

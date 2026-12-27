@@ -1,7 +1,7 @@
 # Custom Services
 
-> v1.1.12
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Configure a service manually when its provider supplies an MCP URL or local launch instructions. Use the official instructions, not the provider's homepage or a general API URL.
 

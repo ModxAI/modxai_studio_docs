@@ -30,9 +30,9 @@ Choose a CPU or GPU environment, then install Full, Agent, or Speech capabilitie
 
 ## First-Run Guide
 
-On the welcome screen, choose **Get started** and follow the steps. You can skip the first environment install.
+On the welcome screen, choose **Get started** and follow the steps. You can skip the first environment install. Version 1.2.2 standardizes on a portable Python 3.12 runtime and automatically forwards system proxy and custom TLS certificate environment variables during install and update for smoother setup behind corporate proxies.
 
-When you install, choose Full, Agent, or Speech for the detected hardware. Once installed, the primary action button dynamically displays **Upgrade Environment**, **Retry**, or **Reinstall** based on current status.
+When you install, choose Full, Agent, or Speech for the detected hardware. Once installed, the primary action button dynamically displays **Update**, **Retry**, or **Reinstall** based on current status.
 
 If web search is unavailable, check the network and confirm that the Agent environment is installed. If installation is incomplete, use **Retry** or **Reinstall**.
 
@@ -42,13 +42,9 @@ If web search is unavailable, check the network and confirm that the Agent envir
 
 ### Installation Location
 
-Environment dependency packages are installed in a persistent path under the **system user directory**:
+Environment dependency packages are installed in the persistent `ModxAI/runtime` path under your user data directory (customizable via `MODXAI_ENV_RUNTIME_DIR`), shared automatically between the desktop app and ModxAI CLI. See [Data Directories & Cleanup](../../support/data-and-cleanup.md) for platform-specific paths.
 
-| Operating System | Path Example |
-|------------------|--------------|
-| Windows | `C:\Users\<username>\AppData\Local\ModxAI\packages` |
-
-> ⚠️ **Note**: The installation location is on the system drive, please ensure sufficient available space on the system drive.
+> ⚠️ **Note**: Ensure the disk partition hosting your user data directory has sufficient available space.
 
 ### Space Requirements
 
@@ -81,13 +77,13 @@ The system automatically detects graphics card types, with different support for
 
 | Detection Item | Detection Method | Description |
 |----------------|------------------|-------------|
-| GPU Exists | Read Windows registry or WMI | Detect Radeon series discrete GPUs |
-| VRAM Size | Read AdapterRAM | For display only |
+| GPU Exists | Read system GPU device info | Detect Radeon series discrete GPUs |
+| VRAM Size | Read VRAM capacity | For display only |
 
 > ⚠️ **AMD GPU Limitations**:
-> - On Windows platform, AMD GPU currently has no official ROCm support
-> - When selecting GPU environment, will **automatically fall back to CPU version of PyTorch**
-> - AMD GPU users are recommended to directly select CPU environment, but this does not affect inference acceleration
+> - The Python training runtime does not bundle ROCm GPU acceleration yet
+> - Selecting the GPU environment **automatically falls back to CPU PyTorch**
+> - AMD GPU users are recommended to choose the CPU environment directly (this does not affect local `llama.cpp` inference acceleration)
 
 ### No Discrete GPU
 
@@ -157,7 +153,7 @@ If the command fails or reports "command not found", it means the driver or CUDA
 | Use Case | Description |
 |----------|-------------|
 | No Discrete GPU | Devices with integrated GPU or no GPU |
-| AMD GPU | Windows platform AMD GPU does not support training GPU acceleration yet, but supports inference |
+| AMD GPU | The current training runtime does not support AMD GPU acceleration (local inference acceleration is unaffected) |
 | Light Usage | Only small-scale data processing or inference testing |
 | Development/Debugging | Feature verification without performance requirements |
 
@@ -209,7 +205,7 @@ In addition to the environment type (CPU/GPU), you also need to select the **ins
 
 | Component | Version | Description |
 |-----------|---------|-------------|
-| Python | 3.11.9 | Windows embeddable version, completely independent |
+| Python | 3.12 | Portable standalone runtime, independent of system Python |
 | pip | Latest | Package management tool |
 
 The app can reuse a compatible runtime or set up the required components when needed. Keep it online during first-time setup or when resources are missing. You do not need to install system Python separately.
@@ -321,18 +317,18 @@ Clicking the **Refresh** button executes the following operations:
 
 > ⚠️ **Note**: First refresh or refresh after environment changes may be slow (10-30 seconds) because verification scripts need to be executed to check versions and CUDA support status of various libraries.
 
-### Upgrade Environment & Action Button States
+### Update Environment & Action Button States
 
-When a new ModxAI release updates Python dependencies, ModxAI sends an **Environment Upgrade** notification. The primary button under **Settings → System** adapts automatically:
+When a new ModxAI release updates Python dependencies, ModxAI sends an **Environment Update** notification. The primary button under **Settings → System** adapts automatically:
 
 | Button Label | When Displayed | Action |
 |----------|--------------|--------|
 | **Install** | No runtime environment installed yet | Downloads and installs the selected environment components |
-| **Upgrade Environment** | Installed dependencies are older than the current app baseline | Updates packages and cleans up legacy dependencies (stop active tasks first) |
+| **Update** | Installed dependencies are older than the current app baseline | Updates packages and cleans up legacy dependencies (stop active tasks first) |
 | **Retry** | Previous installation was interrupted or left incomplete | Resumes installation reusing cached downloads |
 | **Reinstall** | Environment is already installed and up to date | Cleans and performs a fresh reinstall to repair a damaged setup |
 
-On ModxAI CLI, run `modx setup --upgrade-env` to perform the same dependency upgrade.
+On ModxAI CLI, run `modx setup --upgrade-env` to perform the same dependency update.
 
 ### Install
 
@@ -357,7 +353,7 @@ If the environment is already installed and up to date, the primary action butto
 Clicking the **Clean** button will delete the installed environment:
 
 1. Confirm cleaning (confirmation dialog pops up)
-2. Delete all dependencies in `packages` directory
+2. Delete installed runtime dependency packages
 
 > ⚠️ **Clean Failure Handling**:
 > 
@@ -422,7 +418,7 @@ Start → Prepare Portable Python → Pre-clean Check → Install Training Envir
 **Symptom**: Insufficient disk space prompt
 
 **Solution**:
-- Clean temporary files on system drive (C drive)
+- Clean temporary files on the disk partition where the runtime environment is stored
 - Ensure at least 10 GB available space
 - Uninstall unnecessary software to free up space
 

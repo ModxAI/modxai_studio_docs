@@ -1,10 +1,10 @@
 # 简介
 
-## ModxAI Studio 是什么？
+## ModxAI 是什么？
 
-ModxAI Studio 将模型管理、聊天、智能体、内容生成、数据处理和 LoRA 训练放在一个桌面应用中。你可以运行本地模型，也可以在支持的功能中配置在线模型服务。
+ModxAI 将模型管理、对话、智能体、内容生成、数据处理与模型微调整合在同一套本地优先的工作流中，提供图形界面的桌面应用 **ModxAI Studio** 与独立命令行工具 **ModxAI CLI**（`modx`）。你可以直接运行本地模型，也可以在支持的功能中接入局域网或在线模型服务。
 
-使用本地模型时，推理在本机进行。在线模型、网页工具和外部频道可能向对应服务发送任务内容，应先检查配置、数据范围和服务商费用。任务效果取决于模型能力、工具、任务复杂度与可用资源。
+使用本地模型时，推理在本机完成。启用在线模型、网页工具或外部消息频道时，任务内容可能发送至对应服务商，使用前请核对配置、数据范围与服务商资费。实际效果取决于模型能力、所选工具、任务复杂度与硬件资源。
 
 ## 核心功能
 
@@ -20,11 +20,11 @@ ModxAI Studio 将模型管理、聊天、智能体、内容生成、数据处理
 - **[记忆管理](../features/memory/overview.md)**：整理智能体记忆与收藏，并导出为后续训练或知识库资料。
 - **[定时任务](../features/scheduler/overview.md)**：按计划执行任务、把上游结果交给下游，或查看运行记录。
 - **[外部访问](../features/gateway/overview.md)**：连接支持的消息频道，或让外部程序通过网关调用智能体。
-- **[ModxAI CLI](../features/cli/overview.md)**：面向 Mac（M 系列芯片）的独立命令行工具，支持终端对话、脚本自动化与外部智能体调用。
+- **[ModxAI CLI](../features/cli/overview.md)**：独立命令行工具，支持终端交互对话、脚本自动化与外部智能体调用。
 
 ## 环境与设备准备
 
-ModxAI 1.2.2 正式提供 **Windows 桌面版**（ModxAI Studio，Windows 10/11 64 位）和 **macOS 命令行版**（ModxAI CLI，`modx`，支持 M 系列芯片）。macOS 桌面版、Linux ARM64 版本与 Windows 命令行版即将推出。具体安装方式以[下载页面](https://www.modxai.net/zh/download)为准。不要把某个模型能加载，理解为所有功能都能在同一配置下运行。
+桌面安装包与各平台命令行安装方式请参见官方[下载页面](https://www.modxai.net/zh/download)及 [ModxAI CLI 概览与安装](../features/cli/overview.md)。不要把某个模型能够加载，等同于所有功能都能在同一硬件配置下流畅运行。
 
 - 本地推理需要为模型文件、上下文和运行过程预留足够内存或显存。
 - 图像、视频和训练任务通常比短文本推理需要更多资源，先用小任务验证配置。
@@ -38,12 +38,12 @@ ModxAI 1.2.2 正式提供 **Windows 桌面版**（ModxAI Studio，Windows 10/11 
 
 ## 从哪里开始
 
-- 第一次使用 Windows 桌面版：[快速开始](./quick-start.md)。
-- 使用 macOS 命令行版：[ModxAI CLI 概览](../features/cli/overview.md)。
+- 第一次使用桌面端：[快速开始](./quick-start.md)。
+- 使用命令行工具（CLI）：[ModxAI CLI 概览与安装](../features/cli/overview.md)。
 - 希望模型替你执行任务：[智能体概览](../features/agent/overview.md)。
 - 已有任务，希望逐轮改进结果：[RSI 概览](../features/rsi/overview.md)。
 - 需要解决安装或运行问题：[故障排查](../support/troubleshooting.md) · [数据目录与卸载清理](../support/data-and-cleanup.md) · [常见问题](../faq.md)。
 
-适用版本：ModxAI 1.2.2（Windows 桌面版 / macOS 命令行版）。
+适用版本：ModxAI 1.2.2。
 
-文档更新：2026 年 12 月 15 日。
+文档更新：2026 年 12 月 27 日。

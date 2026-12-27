@@ -3,21 +3,15 @@
 > v1.2.2
 > 2026-12
 
-Follow these steps to complete your first local chat on the Windows desktop app (ModxAI Studio, Windows 10/11 64-bit).
-
-If you are using a **Mac (M-series)**, you can install the standalone **ModxAI CLI** (`modx`) directly. Run the command below in Terminal, then add `~/.local/bin` to your `PATH` to start chatting—see [ModxAI CLI Overview](../features/cli/overview.md) for full instructions:
-
-```sh
-curl -fsSL https://releases.modxai.net/cli/install.sh | sh
-```
+Follow these steps to complete your first local chat in the ModxAI Studio desktop app. If you prefer working from a terminal, scripts, or a headless host, see [ModxAI CLI Overview & Installation](../features/cli/overview.md).
 
 ---
 
 ## Step 1: Launch the Application
 
-1. Get the installer from the [download page](https://www.modxai.net/en/download), install it, and open the app.
+1. Get the desktop installer from the [download page](https://www.modxai.net/en/download), install it, and open the app.
 2. On the welcome screen, choose **Get started**. You can skip the first environment install. Skip it when you only want llama.cpp text chat.
-3. If the install directory needs administrator rights (for example `C:\Program Files`), start the app as administrator. Otherwise it will not start.
+3. If the install directory requires administrator privileges, grant the requested permissions before launching the app.
 
 The first launch fetches initialization data once. If that fails, check the network and start again.
 
@@ -78,7 +72,7 @@ After completing the basic chat, you can explore more features:
 |---------|-------------|---------------|
 | **Agent** | Let AI autonomously execute tasks: web search, file operations, terminal commands | [Agent](../features/agent/overview.md) |
 | **Task Delegation** | Delegate parallel background subtasks to sub-roles with mid-run steering and selective cancellation | [Task Delegation](../features/agent/delegation.md) |
-| **ModxAI CLI** | Chat directly in the Mac terminal or invoke local capabilities from scripts and external agents | [ModxAI CLI](../features/cli/overview.md) |
+| **ModxAI CLI** | Chat directly in the terminal or invoke local capabilities from scripts and external agents | [ModxAI CLI](../features/cli/overview.md) |
 | **Decision Models** | Run fast structured Yes/No, Single Choice, and Score judgments alongside chat LLMs | [Decision Models](../features/decision/overview.md) |
 | **Workspace** | Preview files the agent reads or writes, share notes, link earlier tasks | [Workspace Browser](../features/agent/workspace.md) |
 | **Memory** | Review, edit, and export long-term memories | [Memory](../features/memory/overview.md) |

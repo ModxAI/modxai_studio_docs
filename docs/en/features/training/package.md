@@ -570,3 +570,5 @@ For most users:
 - [Monitor Module Details](./monitor.md) - Training monitoring
 - [Evaluate Module Details](./evaluate.md) - Checkpoint evaluation
 - [Test Module Details](./test.md) - Interactive testing
+
+> **Automation & CLI**: Starting in v1.2.2, GGUF quantization export and LoRA adapter registration can also be executed headlessly via Agent [Application Tasks](../agent/app-services.md) or the CLI commands `modx service` and `modx model import-lora`.

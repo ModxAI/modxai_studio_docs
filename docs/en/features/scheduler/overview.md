@@ -57,3 +57,9 @@ Select a task to review run status, triggers, errors, and result files. Select *
 ## Notes
 
 Keep the app open and the device running for scheduled execution. Check that models, files, and permissions will still be available. Tasks using online models or external tools need a connection and may incur provider charges. Before enabling unattended runs, review tools and approvals, especially for tasks that modify files, start training, or call an external service. Unattended scheduled Agent tasks skip clarifying questions automatically during execution so subsequent schedules are never blocked.
+
+## Runtime Behavior & Notifications
+
+- **Single Failures Do Not Auto-Disable Schedules**: If a recurring schedule or manual test run fails once, ModxAI records the failure and sends a notification to the [Inbox](../agent/inbox.md) without disabling the schedule; subsequent intervals continue triggering as planned.
+- **Unattended Non-Blocking Execution**: When a scheduled agent task encounters a clarifying question during execution, it skips the prompt automatically so later scheduled runs are not blocked.
+- **Upstream Output Chaining**: When **Upstream Source** is configured, ModxAI preserves the downstream task's own prompt intact and injects the upstream run's output alongside it in context.

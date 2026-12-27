@@ -1,5 +1,8 @@
 # SD Chat - Overview
 
+> v1.2.2
+> 2026-12
+
 Describe what you want to create in SD Chat and use a loaded model to generate images or video. Install the NVIDIA CUDA acceleration libraries before starting. See the [Model Library](../models/overview.md).
 
 Open the **Agent** submenu and choose **Image**.

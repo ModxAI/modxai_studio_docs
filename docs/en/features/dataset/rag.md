@@ -1,7 +1,7 @@
 # RAG Knowledge Base Data Processing
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Build a knowledge base from your documents for retrieval in AI chat. Prepare your source files and an embedding model before starting.
 
@@ -482,3 +482,5 @@ A: It is recommended to use English or Pinyin. Chinese names may cause compatibi
 - [Data Processing Overview](./overview.md) – Architecture of the data processing module  
 - [SFT Data Processing](./sft.md) – Dataset generation for model fine-tuning  
 - [Audio to Text](./audio2text.md) – Detailed guide to audio transcription
+
+> **Cross-Client Sharing**: Knowledge bases built and exported from the desktop app (`*_meta.json` or the index directory) can also be imported into ModxAI CLI via `modx kb import <path>` and queried directly in terminal chat (`modx chat --kb` or TUI `/link kb`) and CLI agents.

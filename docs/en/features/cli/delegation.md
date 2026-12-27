@@ -45,7 +45,7 @@ For desktop configuration details and the **Background Tasks** panel, see [Task 
 
 ## Practical Notes
 
-- **Single-Level Delegation Depth**: An internal main role can delegate to multiple sub-roles in parallel, while sub-roles do not re-delegate to deeper layers.
+- **Single-Level Delegation Depth & Acceleration Inheritance**: An internal main role can delegate to multiple sub-roles in parallel (newly created sub-roles enable **Thinking** by default), while sub-roles do not re-delegate to deeper layers. When **Decision Acceleration** is enabled, sub-roles automatically inherit **Web Filtering**, **File Filtering**, and **Safety Review** rules, while **Reply Evaluation** applies to the main role only.
 - **Single Local Model Queueing**: When concurrent tasks share the same local chat model on one machine, inference requests are queued sequentially. Pass `--model-wait-timeout 180` (in seconds) when submitting parallel local runs, or distribute load across [LAN Inference](./lan.md) and online providers.
 
 ## Related Documentation

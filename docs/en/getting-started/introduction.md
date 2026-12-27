@@ -1,10 +1,10 @@
 # Introduction
 
-## What is ModxAI Studio?
+## What is ModxAI?
 
-ModxAI Studio brings model management, chat, agents, content generation, data processing, and LoRA training into one desktop app. You can run local models or configure online model services in supported features.
+ModxAI brings model management, chat, agents, content generation, data processing, and model fine-tuning into one local-first workflow, available as the **ModxAI Studio** desktop app and the standalone **ModxAI CLI** (`modx`). You can run local models directly or connect LAN and online model services in supported features.
 
-Local-model inference runs on your machine. Online models, web tools, and external channels may send task content to their respective services. Check their configuration, data scope, and charges first. Results depend on the model, tools, task complexity, and available resources.
+Local-model inference runs on your machine. Online models, web tools, and external messaging channels may send task content to their respective providers. Check their configuration, data scope, and charges first. Results depend on the model, tools, task complexity, and available hardware resources.
 
 ## Core Features
 
@@ -20,11 +20,11 @@ Local-model inference runs on your machine. Online models, web tools, and extern
 - **[Memory Management](../features/memory/overview.md)**: Organize agent memories and bookmarks, then export them for training or knowledge-base use.
 - **[Scheduled Tasks](../features/scheduler/overview.md)**: Schedule tasks, pass results to downstream tasks, and review run history.
 - **[External Access](../features/gateway/overview.md)**: Connect supported messaging channels or let external applications call the agent through the gateway.
-- **[ModxAI CLI](../features/cli/overview.md)**: Standalone command-line tool for Mac (M-series), supporting interactive terminal sessions, script automation, and external agent integration.
+- **[ModxAI CLI](../features/cli/overview.md)**: Standalone command-line tool supporting interactive terminal chat, script automation, and external agent integration.
 
 ## Environment and Hardware Preparation
 
-ModxAI 1.2.2 provides the **Windows desktop app** (ModxAI Studio, Windows 10/11 64-bit) and the **macOS CLI** (ModxAI CLI, `modx`, for M-series Macs). The macOS desktop app, Linux ARM64 builds, and Windows CLI are coming soon. Check the [download page](https://www.modxai.net/en/download) for current installers. Loading one model successfully does not mean that every feature will work with the same configuration.
+See the [download page](https://www.modxai.net/en/download) and [ModxAI CLI Overview & Installation](../features/cli/overview.md) for desktop installers and platform-specific CLI setup instructions. Loading one model successfully does not guarantee that every feature will run smoothly on the same hardware configuration.
 
 - Local inference needs enough RAM or VRAM for model files, context, and runtime use.
 - Image, video, and training tasks generally need more resources than short text inference. Validate your setup with a small task first.
@@ -38,12 +38,12 @@ Open the **Model Center**, **Self Improvement**, or **More** submenu and select 
 
 ## Where to Start
 
-- First time on Windows desktop: [Quick Start](./quick-start.md).
-- Using the macOS CLI: [ModxAI CLI Overview](../features/cli/overview.md).
+- First time using the desktop app: [Quick Start](./quick-start.md).
+- Using the command-line tool (CLI): [ModxAI CLI Overview & Installation](../features/cli/overview.md).
 - Have the model carry out a task: [Agent Overview](../features/agent/overview.md).
 - Improve results over repeated task evaluations: [RSI Overview](../features/rsi/overview.md).
 - Resolve setup or runtime problems: [Troubleshooting](../support/troubleshooting.md) · [Data Directories & Cleanup](../support/data-and-cleanup.md) · [FAQ](../faq.md).
 
-Applies to: ModxAI 1.2.2 (Windows desktop / macOS CLI).
+Applies to: ModxAI 1.2.2.
 
-Guide updated: 2026-12-15.
+Guide updated: 2026-12-27.

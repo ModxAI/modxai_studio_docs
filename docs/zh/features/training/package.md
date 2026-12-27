@@ -570,3 +570,5 @@ LoRA 权重 → 转换 LoRA GGUF → 输出
 - [监控模块详解](./monitor.md) - 训练监控
 - [评估模块详解](./evaluate.md) - 检查点评估
 - [测试模块详解](./test.md) - 交互式测试
+
+> **自动化与命令行调用**：除桌面界面外，1.2.2 起也支持通过智能体[应用任务](../agent/app-services.md)或命令行 `modx service`、`modx model import-lora` 在无头流水线中执行 GGUF 量化导出与 LoRA 适配器登记。

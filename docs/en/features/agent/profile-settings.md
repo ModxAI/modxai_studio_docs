@@ -1,7 +1,7 @@
 # Instruction Settings
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Instruction settings allow configuring global instruction files and personal preferences, so the agent follows your customized requirements on every execution.
 
@@ -80,3 +80,5 @@ The app checks these names in the order listed and uses the first file it finds.
 ## Search Ignore File
 
 Under **Settings → Agent → Global Instruction File**, click **Browse Ignore File**, choose a text rules file, and click **Save**. A `.modxignore` file in the workspace root takes priority over a manually selected file. Without a selected file, the app uses its built-in ignore rules. These rules affect file searches and do not replace tool permissions or approval.
+
+> Note: When **Isolated Mode** (`--isolated`) is enabled in task delegation or the CLI, global instruction files and personal preferences are not injected into the isolated run so its execution context stays clean and self-contained.

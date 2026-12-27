@@ -16,7 +16,7 @@ Open the **Self Improvement** submenu and choose **Dataset**.
 - [Processing Flow](#processing-flow)
 - [Output Directory and Files](#output-directory-and-files)
 - [AI Node Features](#ai-node-features)
-- [Resume from Breakpoint](#resume-from-breakpoint)
+- [Resume After Interruption](#resume-after-interruption)
 - [Notes](#notes)
 
 ---
@@ -233,7 +233,9 @@ Step 11 (Generate Vector) of RAG data processing requires:
 
 ---
 
-## Resume from Breakpoint
+<a id="resume-from-breakpoint"></a>
+
+## Resume After Interruption
 
 This section applies to SFT and RAG text workflows. Audio transcription cannot resume from its interruption point; starting again retranscribes from the beginning and may overwrite existing results with matching names. See [Audio to Text](./audio2text.md).
 

@@ -7,9 +7,9 @@ This guide organizes symptom-based fixes for ModxAI Studio and ModxAI CLI. For g
 
 ## Environment & GPU Driver Issues
 
-### Prompted to "Upgrade Environment" or Recommended CPU After Updating to 1.2.2
+### Prompted to Update Runtime or Recommended CPU After Updating to 1.2.2
 
-- **Upgrade the runtime**: Version 1.2.2 updates Python runtime dependencies. On desktop, open **Settings → System** and click **Upgrade Environment** to update packages and clean up legacy dependencies automatically. On CLI, run `modx setup --upgrade-env`.
+- **Update the runtime**: Version 1.2.2 updates the portable Python 3.12 runtime dependencies. When prompted that the runtime environment version has changed, open **Settings → System** on desktop and click **Update** to update packages and clean up legacy dependencies automatically (stop any running tasks first). On CLI, run `modx setup --upgrade-env`.
 - **Outdated NVIDIA driver**: If an NVIDIA driver older than version 560 is detected, ModxAI recommends the CPU runtime automatically to avoid compatibility errors. Update your NVIDIA driver to 560 or newer before installing the GPU training runtime.
 
 ### Environment Installation Fails or Times Out
@@ -18,6 +18,12 @@ This guide organizes symptom-based fixes for ModxAI Studio and ModxAI CLI. For g
 2. **Verify disk space**: Confirm your drive meets the [space requirements](../features/settings/environment.md#storage-location-and-space-requirements) for the selected capability.
 3. **Reinstall or add capabilities**: Click **Reinstall** in **Environment Configuration**. If you closed the first-run guide, you can also select Full, Agent, Code Analysis, or Speech here.
 4. **Restart when prompted**: No restart is needed once installation succeeds. If the app explicitly prompts you to restart to finish switching environments, quit and reopen it, then refresh the status.
+
+### Agent Terminal Commands (such as `pip`, `curl`, `git`) Cannot Access the Network
+
+1. For local security, the OS-level terminal sandbox blocks direct network access for terminal commands under the default **Balanced** security profile.
+2. If a single command needs network access, click **Allow Network Once** on the command approval card (or run `modx run respond ... --action approve_with_network` in headless CLI mode). ModxAI allows network access for that command only and automatically forwards host proxy and TLS certificate settings.
+3. To allow terminal network access by default in a controlled environment, switch the security profile to **Permissive** under **Settings → Security** (or `/settings` → `Security` in the TUI), or pass `--allow-terminal-network` to `modx exec`.
 
 ### Agent Browser or Web Search Tools Are Unavailable
 
@@ -85,6 +91,24 @@ Connecting only establishes the transport channel. Enable tools in the main or d
 
 Click the service card to inspect the error details. For local programs, check the executable path and working directory on the backend host. For remote services, check the MCP URL, network access, and authentication. See [Management and Troubleshooting](../features/mcp/manage.md).
 
+## Local Database Lock and Recovery
+
+### Desktop App Shows "Local Database Locked" on Startup
+
+ModxAI encrypts local databases (chats, memories, credentials, and presets) and binds them to the current device environment by default. After switching machines, reinstalling the OS, or resetting the system environment, the app opens the locked protection screen:
+
+- **Recovery key configured**: Check the displayed recovery hint, enter your backed-up 7-group recovery key, and click **Unlock Data**. Once verified, the database rebinds to the current machine and restores all data. Repeated failed attempts trigger a temporary cooldown.
+- **No recovery key configured or key lost**:
+  - If you still have access to the original device environment, copy the database directory back to the original device and generate a recovery key under **Settings → Security → Data Recovery** before migrating.
+  - If the original device is no longer accessible, check the confirmation box on the locked screen and click **Archive & Reset**. The original encrypted database is preserved intact as an archived backup rather than deleted, and the app starts with a fresh blank database.
+
+### CLI Commands Exit with Code `4` Reporting a Locked Database
+
+When a device environment change locks the `ModxAI-CLI` local database, normal CLI commands fail fast with exit code `4`:
+
+- **Recovery key configured**: Run `modx setup --unlock-recovery` and enter your saved recovery key at the hidden prompt to unlock and rebind (for automation scripts, pass `--recovery-key-env <VAR_NAME>`).
+- **No recovery key configured**: Copy the CLI data directory back to the original machine and run `modx setup --generate-recovery-key`, or back up the original data directory and initialize a fresh directory.
+
 ## ModxAI CLI Issues
 
 ### `modx exec` Exits with Code `2`
@@ -103,11 +127,7 @@ Repair the installation while keeping local sessions and settings:
 modx update --recover-install --preserve-data
 ```
 
-To inspect engine startup or inference errors, check the engine log file:
-
-```sh
-~/Library/Application Support/ModxAI-CLI/logs/engine.log
-```
+To inspect engine startup or inference errors, check the engine log file `<CLI data dir>/logs/engine.log` (see [Data Directories & Cleanup](./data-and-cleanup.md#command-line-tool-modxai-cli) for platform-specific paths).
 
 ## Contact Support
 

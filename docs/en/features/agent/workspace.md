@@ -1,7 +1,7 @@
 # Workspace Browser
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 The workspace browser lists directories and files in the current workspace, including files the agent has not read or changed. Preview results in the app, open files, or save a copy locally.
 
@@ -43,7 +43,7 @@ The agent can save handoff notes containing results, paths, and unresolved items
 
 Choose a read mode under **Runtime Settings → Task association**:
 
-- **Automatic (last 24 hours)**: Read recent task background.
+- **Automatic (last 24 hours)**: Reads task background from the last 24 hours relevant to the active workspace and goal, filtering out unrelated conversations to save context space.
 - **Selected conversations**: Choose at least one historical conversation. Enable **Also read recent tasks** if needed.
 - **Off**: Do not automatically associate this task background.
 

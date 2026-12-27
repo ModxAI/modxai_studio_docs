@@ -1,5 +1,8 @@
 # Training Monitoring Guide
 
+> v1.2.2
+> 2026-12
+
 Use **Self Improvement → Training → Monitor** to inspect training progress, metric curves, and logs, or review a task that has already ended.
 
 ## Contents

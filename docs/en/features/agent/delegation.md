@@ -38,7 +38,9 @@ Whenever delegated sub-role tasks or background waits are active in the current 
 
 ## Default Configuration Updates in 1.2.2
 
-To support multi-role long-horizon workflows reliably, version 1.2.2 updates the defaults for **newly created sessions and presets** (existing saved presets remain unchanged):
+When [Decision Acceleration](../decision/usage.md) is enabled in Runtime Settings, delegated sub-roles automatically inherit **Web Filtering**, **File Filtering**, and **Safety Review** rules, while **Reply Evaluation** applies to the main role's final response only.
+
+To support multi-role long-horizon workflows reliably, version 1.2.2 updates the defaults for **newly created sessions and presets** (newly created main roles and sub-roles enable **Thinking** by default; existing saved presets remain unchanged):
 
 | Setting | New Default | Rationale |
 | --- | --- | --- |

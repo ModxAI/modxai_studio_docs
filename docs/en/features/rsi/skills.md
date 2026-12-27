@@ -1,7 +1,7 @@
 # Improve a Skill
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 A Skill keeps task instructions and supporting material in a directory. RSI can revise an existing Skill or start from a new one, then use an agent to perform tasks and check the result.
 

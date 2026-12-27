@@ -1,7 +1,7 @@
 # Voice Input
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 The agent supports voice input via microphone. The system automatically transcribes speech to text and fills it into the input box.
 
@@ -28,9 +28,10 @@ The agent supports voice input via microphone. The system automatically transcri
 
 ### Loading Models
 
-1. Import or download a **Speech-to-Text** model in the **Model Library**.
-2. Load the **Speech-to-Text** model.
-3. For read-aloud functionality, also load a **Text-to-Speech** model.
+1. Confirm that the CPU or GPU Python runtime is installed under **Settings → System**.
+2. Import or download a **Speech-to-Text** model in **Model Center**.
+3. Load the **Speech-to-Text** model.
+4. For read-aloud functionality, also load a **Text-to-Speech** model.
 
 > When no STT model is loaded, clicking the microphone button displays the prompt "Speech recognition model not ready."
 

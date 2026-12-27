@@ -50,7 +50,7 @@ Advanced parameters are grouped into 10 categories, displayed as collapsible pan
 | Tool Execution Timeout | 600 s | 0.1 ~ 3600 s | Maximum execution time for a single tool call. The tool call is interrupted upon timeout. |
 | Page Content Limit | 5000 | 1000 ~ 100000 chars | Maximum character count when extracting content from web pages, browsers, and crawlers. |
 | Default Page Lines | 100 | 50 ~ 5000 lines | Default lines per page when reading files. |
-| Repeated Output Threshold | 20 | 1 ~ 200 | How many consecutive identical tool outputs before protective mechanism is triggered. |
+| No-Progress Threshold | 20 | 1 ~ 200 | Maximum tool calls without progress before recovery protection is triggered. |
 | Repeated Call Threshold | 50 | 1 ~ 100 | Maximum consecutive identical tool calls before loop-recovery protection is triggered. |
 
 When repeated-call or no-progress protection triggers, ModxAI first prompts the model to adjust its strategy. If retries still make no progress, delegated sub-roles and unattended background runs stop automatically and report completed progress, while foreground sessions pause for confirmation. See [Task Delegation & Background Tasks](./delegation.md).
@@ -114,8 +114,7 @@ The built-in headless browser can open a page and simulate clicks and typing. Th
 |-----------|---------|-------|-------------|
 | Cache Threshold Ratio | 0.15 | 0.01 ~ 0.95 | Data enters cache when its proportion of context exceeds this value. |
 | Query Return Count | 10 | 1 ~ 50 | Maximum entries returned per cache query. |
-| Query Content Limit | 5000 | 500 ~ 50000 chars | Maximum character count for cache query results. |
-| Cache Total Limit | 130000 | 10000 ~ 20000000 chars | Maximum total characters for content cache. |
+| Global Cache Limit (chars) | 130000 | 10000 ~ 20000000 chars | Global maximum character count for content cache. |
 
 ---
 
@@ -124,9 +123,9 @@ The built-in headless browser can open a page and simulate clicks and typing. Th
 | Parameter | Default | Range | Description |
 |-----------|---------|-------|-------------|
 | Max Retries | 3 | 0 ~ 5 | Maximum retries after an online API request failure. |
-| Max Retry Wait | 60 | 1 ~ 600 s | Maximum wait time between retries. |
-| Rate Limit Wait | 60 | 1 ~ 120 s | Wait time after rate limiting is triggered. |
-| Prompt Caching | On | On/Off | Whether to enable prompt caching for online models. |
+| Retry Wait Cap (s) | 60 | 1 ~ 600 s | Maximum wait time between retries. |
+| Rate Limit Wait (s) | 60 | 1 ~ 120 s | Wait time after rate limiting is triggered. |
+| Prompt Cache | On | On/Off | Whether to enable prompt caching for online models. |
 | OpenRouter Cache TTL | 600 | 10 ~ 86400 s | Cache validity period for the OpenRouter model list. |
 | OpenAI Cache Retention | 24h | String | Retention strategy for OpenAI prompt cache. |
 | Claude Cache TTL | 1h | String | Validity period for Claude prompt cache. |
@@ -139,10 +138,10 @@ Context compression parameters control when conversation history triggers compre
 
 | Parameter | Default | Range | Description |
 |-----------|---------|-------|-------------|
-| P0 Ratio | 0.2 | 0 ~ 1 | Budget ratio for core system prompts and current task. |
-| P1 Ratio | 0.2 | 0 ~ 1 | Budget ratio for tool results and task status. |
-| P2 Ratio | 0.4 | 0 ~ 1 | Budget ratio for conversation history. |
-| P3 Ratio | 0.2 | 0 ~ 1 | Budget ratio for summaries, knowledge indices, and memory. |
+| P0 System Instructions Ratio | 0.2 | 0 ~ 1 | Budget ratio for core system prompts and current task. |
+| P1 Tool State Ratio | 0.2 | 0 ~ 1 | Budget ratio for tool results and task status. |
+| P2 Chat History Ratio | 0.4 | 0 ~ 1 | Budget ratio for conversation history. |
+| P3 Summary & Memory Ratio | 0.2 | 0 ~ 1 | Budget ratio for summaries, knowledge indices, and memory. |
 | Compression Trigger Ratio | 0.8 | 0.1 ~ 0.9 | Model input proportion of the context window at compression time. |
 
 ---
@@ -153,7 +152,7 @@ Context compression parameters control when conversation history triggers compre
 
 | Parameter | Default | Range | Description |
 |-----------|---------|-------|-------------|
-| Evaluate Retry Limit | 2 | 0 ~ 8 | Maximum retries when the evaluate role is unsatisfied with the response. Exceeding this will output the current result directly. |
+| Evaluate Retries | 2 | 0 ~ 8 | Maximum retries when the evaluate role is unsatisfied with the response. Exceeding this will output the current result directly. |
 
 ---
 

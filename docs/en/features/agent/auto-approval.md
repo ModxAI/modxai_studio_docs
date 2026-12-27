@@ -1,7 +1,7 @@
 # Auto Approval & Security
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 During execution, the agent may need to perform high-risk operations such as executing terminal commands or modifying files. The auto-approval and security mechanism helps balance efficiency and safety.
 
@@ -48,6 +48,21 @@ When enabled, the system will:
 ### MCP setup
 
 Agents can help configure MCP services. If setup needs credentials or browser authorization, turn off auto approval and complete those steps manually; auto approval cannot replace them. For a first connection, review the configuration, shared impact, and tool grant before approving. See [Let an agent help with setup](../mcp/agent-tools.md#let-an-agent-help-with-setup).
+
+---
+
+## OS Sandbox & Global Network Policy
+
+Terminal command execution runs inside an OS-level process sandbox that restricts writes to the active workspace and temporary directory by default, while automatically blocking access to sensitive credential paths such as `~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, system keychains, and application data directories.
+
+Global network access and security boundaries are configured centrally under **Settings → Security** (or `/settings` → `Security` in the CLI) and are not overwritten by workbench presets:
+
+| Security Profile | Description |
+| --- | --- |
+| **Balanced** (Default, Recommended) | Allows agent web tools to access the network; terminal commands run offline by default and can be granted one-time network access from the approval card |
+| **Permissive** | Allows both web tools and terminal commands to access the network while keeping workspace sandboxing and command blacklist protection active |
+| **Strict** | Restricts external directory reads and disables terminal networking by default, requiring confirmation for every sensitive action |
+| **Local Only** | Strictly offline local mode; disables both web tools and terminal network access |
 
 ---
 
@@ -100,7 +115,7 @@ The agent pauses before executing a terminal command, displaying:
 - Command preview
 - Risk indication (e.g., installing dependencies, modifying files, accessing the network)
 
-Options: **Allow** / **Skip**
+Options: **Allow** / **Allow Network Once** (grants temporary network access for this terminal command only and automatically forwards host proxy and TLS certificate environment variables) / **Skip**
 
 ### Tool Round Limit
 
@@ -164,3 +179,4 @@ Open **Runtime Settings** at the top right of the agent page, expand **Role Para
 - The security role provides additional **semantic-level** security analysis.
 - It is recommended to enable the security role when processing high-risk content.
 - If no model is specified for the security role, it automatically uses the main role's model.
+- For ~0.1 s low-latency pre-screening, you can also bind a local decision model to the **Safety Review** slot under **Runtime Settings → Decision Acceleration**; see [Decision Model Loading & Invocation](../decision/usage.md).

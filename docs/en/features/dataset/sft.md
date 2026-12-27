@@ -1,5 +1,8 @@
 # SFT Text Data Processing
 
+> v1.2.2
+> 2026-12
+
 Convert text or structured files into model training data. Select your files, then configure cleaning, synthesis, and export steps.
 
 ---
@@ -22,7 +25,7 @@ Convert text or structured files into model training data. Select your files, th
 
 ## Environment Requirements
 
-**This feature requires installing CPU or GPU environment dependencies in the settings.**
+**Installing CPU or GPU runtime dependencies under Settings → System is required when parsing PDF / Office documents, running tokenizer chunking statistics, or using advanced preprocessing steps** (basic plain-text synthesis with a local `llama.cpp` model does not require an additional runtime). If you are preparing training data for a decision model, set Step 4 to **Decision Labeling** and Export Format to **Decision Data**; see [Preparing Decision Data](../decision/data.md).
 - Go to the **Settings** page of ModxAI Studio
 - Under **System**, in Environment Configuration, select and install the required environment (CPU/GPU)
 - After installation, return to the data processing page to use the related features

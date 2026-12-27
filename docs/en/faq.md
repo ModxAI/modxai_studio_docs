@@ -5,21 +5,14 @@
 
 This page covers platform availability, feature comparisons, and common concepts for ModxAI. For error fixes and symptom-based diagnostics, see [Troubleshooting](./support/troubleshooting.md); for file paths and complete removal steps, see [Data Directories & Cleanup](./support/data-and-cleanup.md).
 
-## Platforms & CLI
+## Product Editions & CLI
 
-### Can I use ModxAI on Mac?
+### What is the difference between the desktop app (ModxAI Studio) and the command-line tool (ModxAI CLI)?
 
-Yes. ModxAI 1.2.2 provides **ModxAI CLI** (`modx`), a standalone command-line tool for **Mac (M-series)** supporting interactive terminal chat, automation scripts, and external agent calls. Run in Terminal (then add `~/.local/bin` to your `PATH` as prompted):
+Both share the same local agent execution and inference engine, and can be installed independently or used side by side on the same machine:
 
-```sh
-curl -fsSL https://releases.modxai.net/cli/install.sh | sh
-```
-
-Run `modx update` to upgrade, or pass `-s -- --uninstall` to remove program files while preserving local sessions and settings. The macOS desktop app is coming soon. See [ModxAI CLI Overview](./features/cli/overview.md).
-
-### Are Intel Macs supported? What about Linux and Windows CLIs?
-
-Intel Macs are not supported; the macOS CLI supports Apple Silicon (M-series) only. Version 1.2.2 ships the Windows desktop app (Windows 10/11 64-bit) and the macOS CLI; the macOS desktop app, Linux ARM64 builds, and the Windows CLI are in final pre-release testing.
+- **ModxAI Studio (Desktop)**: Provides the full graphical interface covering Agent Workbench, AI Chat, model download and management, knowledge bases, data processing, LoRA fine-tuning, RSI self-improvement, and image/speech generation. Get desktop installers from the [download page](https://www.modxai.net/en/download).
+- **ModxAI CLI (`modx`)**: A standalone command-line program with no desktop dependency, offering a dual-mode interactive terminal UI (Agent / Chat `modx --chat`), single-turn direct chat (`modx chat`), automated execution (`modx exec`), application service calls (`modx service`), and `mcp-serve` / `rpc` integration channels for terminal workflows, headless hosts, and automation pipelines. See [ModxAI CLI Overview & Installation](./features/cli/overview.md) for setup instructions.
 
 ### Do the CLI and desktop app share data?
 
@@ -160,7 +153,14 @@ For stalled jobs or quality issues, see [Troubleshooting - SD Image or Video Gen
 
 The current release includes built-in support for Chinese and English. Other languages require extra dependencies and are not bundled yet.
 
-## Cleanup & Support
+## Data Security, Cleanup & Support
+
+### Can I recover my chats and local data after switching machines or reinstalling the OS?
+
+Yes, as long as you configure a self-held recovery key beforehand. ModxAI encrypts local databases and binds them to the current device environment by default, so copying the data directory to a new machine or after an OS reinstall triggers locked protection:
+
+- **Back up beforehand**: On desktop, generate your 7-group recovery key under **Settings → Security → Data Recovery** and store it offline (supports exporting `.modxai-recovery.txt` and read-only verification). On CLI, run `modx setup --generate-recovery-key`. Desktop and CLI databases are independent and must be backed up separately.
+- **Unlock on the new machine**: Place your original data directory in the corresponding default path on the new device, then enter your recovery key on the desktop **Local Database Locked** screen or run `modx setup --unlock-recovery` in the CLI to rebind it. See [Security Settings](./features/settings/overview.md#security-settings), [CLI Command Reference](./features/cli/commands.md), and [Troubleshooting](./support/troubleshooting.md#local-database-lock-and-recovery).
 
 - Storage paths and full uninstall cleanup: [Data Directories & Cleanup](./support/data-and-cleanup.md)
 - Symptom-based error fixes: [Troubleshooting](./support/troubleshooting.md)

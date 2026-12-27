@@ -5,16 +5,17 @@
 
 Running `modx` directly in your terminal opens the interactive terminal user interface (TUI)—designed for multi-turn conversations, instant model switching, workspace and knowledge-base linking, and handling tool approvals or clarifying questions in real time.
 
-## Four Ways to Launch
+## Launch Options
 
 | Command | Use Case |
 | --- | --- |
-| `modx` | Open the TUI and start a new session |
+| `modx` | Open the TUI in **Agent** mode and start a new session |
+| `modx --chat` | Open the TUI directly in **Chat** mode (combinable with `-c`, `--session`, or `-i`) |
 | `modx -c` (or `--continue`) | Resume the most recent session in the current directory |
 | `modx --session <SESSION_ID>` | Open a specific session by ID (useful for taking over a paused background run) |
 | `modx -i "<prompt>"` | Open the TUI and submit the initial prompt immediately |
 
-Note: These four launch flags are mutually exclusive and cannot be combined with subcommands such as `exec` or `run`.
+Note: The three session target flags (`-c`, `--session`, `-i`) are mutually exclusive and cannot be combined with subcommands such as `chat`, `exec`, or `run`.
 
 ## Slash Commands
 
@@ -22,18 +23,21 @@ Typing `/` in the input box displays inline command completion hints.
 
 ### Everyday Commands
 
+Typing `/` in the input box displays four top-level menu tabs horizontally (`/mode`, `/model`, `/link`, `/settings`):
+
 | Command | Alias | Purpose |
 | --- | --- | --- |
+| `/mode [agent\|chat]` | `/chat` | Switch between **Agent** and **Chat** work modes (preserves input draft and `@` attachment snapshots automatically) |
 | `/model [local\|lan\|online]` | `/m` | Switch the active model, or open the Local, LAN, or Online model manager |
-| `/link [kb\|workspace]` | — | Attach a local knowledge base or switch the active workspace directory |
-| `/settings` | `/config` | Configure message send mode, Python runtime, network policy, keybindings, and copy-on-select |
+| `/link [kb\|workspace]` | — | Attach a local knowledge base, or switch the active workspace directory in Agent mode |
+| `/settings` | `/config` | Configure message send mode, Python runtime, network policy, UI theme (Auto / Dark / Light High-Contrast), keybindings, and copy-on-select |
 
 ### Session & Interface Commands
 
 | Command | Alias | Purpose |
 | --- | --- | --- |
 | `/new` | — | Start a new session (retaining the active model, approval mode, and workspace) |
-| `/agent` | — | Open the runtime configuration panel for main/sub-roles, tools, and sampling settings |
+| `/agent` | — | Open the agent runtime configuration panel for main/sub-roles, tools (including max tool turns), decision acceleration, and sampling settings (switches back to Agent mode if run in Chat mode) |
 | `/respond` | — | Open and resolve a pending tool approval or clarifying question |
 | `/stop` | — | Stop the currently running task |
 | `/copy` | — | Copy the latest assistant reply (use `/copy code [N]` to copy a specific code block) |
@@ -45,7 +49,7 @@ Typing `/` in the input box displays inline command completion hints.
 
 ## Default Keyboard Shortcuts
 
-On macOS, `Alt` maps to the `Option` key (all bindings can be customized via `/keys`):
+All default keybindings can be customized in `/keys` (on some keyboard layouts, `Alt` maps to the `Option` key):
 
 | Shortcut | Action |
 | --- | --- |
@@ -68,9 +72,20 @@ On macOS, `Alt` maps to the `Option` key (all bindings can be customized via `/k
 - Type `/model lan` to manage LAN inference endpoints; select an entry and press `t` to probe connectivity and discover available models automatically. See [LAN Inference](./lan.md).
 - Type `/model online` to add or update online API provider credentials.
 
-## Remaining Context Indicator
+## Dual Work Modes: Agent and Chat
 
-A circular progress ring and percentage appear to the left of the model name in the bottom status bar (for example, `◕ 84% ● ModelName`), showing remaining context capacity in real time. When remaining context runs low, start a fresh session with `/new` or run `modx session compact <SESSION_ID>` to compact older history.
+The TUI provides two complementary work modes that you can switch between at any time via `/mode` while preserving unsent text, `@` references, and pasted draft blocks losslessly:
+
+- **Agent Mode (default)**: Full tool calling, workspace file operations, OS terminal sandboxing, role delegation, and decision acceleration.
+- **Chat Mode (`modx --chat` or `/mode chat`)**: Focused on lightweight streaming Q&A with a responsive stop button (`Ctrl+G`) and live history scrolling during generation, plus dedicated settings panels and history compaction:
+  - **Inference & Advanced Sampling**: Configure temperature, max output tokens, Top-P, Top-K, Min-P, repeat penalty, presence penalty, frequency penalty, and seed for the current session or global defaults.
+  - **System Prompt & Chat Templates**: Edit prompts, pick a template, save as template, or delete saved chat templates (shared with Desktop AI Chat).
+  - **Knowledge Base & Retrieval Parameters**: Attach a knowledge base via `/link kb` or the bottom bar and tune retrieval method, top-K, and score threshold (external workspace mounting applies to Agent mode only).
+  - **Compact History**: When a long conversation approaches high context usage, trigger **Compact History** directly from the panel to summarize older turns.
+
+## Context Usage Indicator
+
+A circular progress ring and percentage appear to the left of the model name in the bottom status bar (for example, `◔ 24% ● ModelName`), showing **used context percentage** in real time (consistent with CLI and desktop reporting). When usage approaches `100%`, start a fresh session with `/new`, run **Compact History** in Chat mode, or run `modx session compact <SESSION_ID>` from the shell. When the terminal narrows, the bottom bar collapses secondary elements across four responsive tiers.
 
 ## Mid-Run Message Send Modes
 

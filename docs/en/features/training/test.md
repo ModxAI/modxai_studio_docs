@@ -1,7 +1,7 @@
 # Training Test Guide
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Use **Self Improvement → Training → Test** to load a checkpoint, enter questions, and inspect its answers on your actual tasks.
 

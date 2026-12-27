@@ -1,7 +1,7 @@
 # Evaluation Tasks and Conversation Imports
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Evaluation tasks are the questions or actions repeated in each round. An RSI run accepts **1–10 tasks**, entered manually or imported from chat or agent conversations.
 

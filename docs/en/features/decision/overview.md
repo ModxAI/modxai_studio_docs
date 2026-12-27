@@ -15,6 +15,7 @@ In ModxAI, decision models run on an independent slot alongside chat and vision 
 | --- | --- | --- |
 | Content pre-screening, ticket routing, tag classification | Recommended | Fixed choices, clear rules, low latency, deterministic schema |
 | Compliance checks, safety gating, quality thresholds | Recommended | Returns structured verdicts with confidence scores for automated branching |
+| Agent **Decision Acceleration** (Web Filtering / File Filtering / Reply Evaluation / Safety Review) | Recommended | Accelerates retrieval, file screening, reply checks, and safety gating upfront to reduce wasted context on the primary model |
 | Objective scoring in Recursive Self-Improvement (RSI) | Recommended | Evaluates explicit rules independently, reducing generative self-grading bias |
 | Open-ended Q&A, long-form writing, code generation | Not suitable | Decision models output structured answers only, not free-form text |
 | Image, audio, video, or binary attachment judgment | Not suitable | Accepts plain text and JSON inputs only |
@@ -25,7 +26,7 @@ A single **Decision Schema** can define one or multiple questions, returning jud
 
 | Question Type | UI Label | Definition | Output |
 | --- | --- | --- | --- |
-| Binary judgment | **Yes/No** | Question prompt plus optional criteria for `yes` and `no` | `yes` / `no`, confidence score, and class probabilities |
+| Binary judgment | **Yes/No** | Question prompt plus optional criteria for **Yes** (`Yes`) and **No** (`No`) | `Yes` / `No` (displayed as Yes / No in the UI), confidence score, and class probabilities |
 | Multi-class choice | **Single Choice** | Two or more options with per-option descriptions | Selected option key, confidence score, and per-option probabilities |
 | Graded rubric | **Score** | 2 to 10 ordered score levels from lowest to highest | Composite numeric score, best-matching level, and confidence score |
 
@@ -42,7 +43,7 @@ A single **Decision Schema** can define one or multiple questions, returning jud
 Because decision models do not generate conversational replies, they cannot be selected directly as a main or sub-role chat LLM. Instead, integrate them through four dedicated channels:
 
 1. **Agent Tools**: Enable the **Decision Models** tool category on a main role or delegated sub-role for batch screening, classification, or evaluation queries during agent tasks.
-2. **RSI Objective Judge**: Attach a decision model in Recursive Self-Improvement to blend objective rule scores with teacher scores and enforce **Hard Gates** on non-negotiable criteria.
+2. **RSI Objective Judge**: Attach a decision model in Recursive Self-Improvement to blend objective rule scores with teacher scores and enable **Veto** on non-negotiable criteria.
 3. **Scheduled Decision Evaluation**: Create a **Decision Evaluation** scheduled task to run automated release-gate checks downstream of retraining or monitor accumulated low-confidence records.
 4. **CLI & Local HTTP API**: Invoke via `modx service` from scripts or call `POST /v1/systemone` directly over local HTTP.
 

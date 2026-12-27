@@ -1,7 +1,7 @@
 # Prompt Optimization
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Turn a task description into a prompt, review it, and place it in the chat or agent input. Generating a prompt does not execute the task or send the result automatically.
 
@@ -41,7 +41,7 @@ If a nonempty user template has no placeholder, the original input is not append
 
 1. Edit the system or user template, leaving at least one part nonempty.
 2. Click **Save Template**.
-3. Enter a name with at least two characters, add an optional description, and confirm.
+3. Enter a name with at least two characters, add an optional description, and confirm (prompt templates saved in AI Chat can also be reused directly in ModxAI CLI's `/mode chat` TUI mode or via `modx chat --template-id`).
 
 Names cannot contain `\ / : * ? " < > |`. Only nonempty parts are saved, with `_system` and `_user` appended to their names for pairing.
 

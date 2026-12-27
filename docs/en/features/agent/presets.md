@@ -1,7 +1,7 @@
 # Preset Management
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Preset management allows you to save the complete parameter configuration of the workbench and restore it quickly when needed. Ideal for switching configurations between different task types.
 
@@ -17,11 +17,12 @@ Preset management allows you to save the complete parameter configuration of the
 
 A preset is a **complete snapshot** of the workbench parameters, including:
 
-- All role parameter configurations (model, prompt, inference parameters, etc.)
+- Parameter configurations for the main role, built-in helper roles, and delegated sub-roles (models, prompts, toolsets, inference settings, etc.)
+- Decision Acceleration 4-slot configuration and allow rules
 - Advanced parameter settings
 - Workspace directory and Skills directory
 - Instruction settings (global instruction file path, search ignore file, personal preferences)
-- Runtime policy, including the auto-approval (YOLO) toggle
+- Runtime policy, including the auto-approval (YOLO) toggle (Note: the global network profile under **Settings → Security** is a global security setting and is not saved or overwritten by workbench presets)
 
 ---
 

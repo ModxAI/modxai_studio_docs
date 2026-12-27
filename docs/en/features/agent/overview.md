@@ -1,5 +1,8 @@
 # Agent Workbench
 
+> v1.2.2
+> 2026-12
+
 Describe the goal in the agent workbench. The agent splits the steps, calls tools, and shows progress. Tools include web search, file reads, commands, and writing a result.
 
 Hover over the corresponding conversation entry in the main menu to view its conversation list. Selecting a conversation opens it. Use **Runtime Settings** at the top right to adjust the current conversation.
@@ -321,7 +324,11 @@ To start data processing or other Studio tasks from a conversation, see [Use Stu
 
 | Feature | Description | Documentation |
 |------|------|------|
-| Role Configuration | Independent settings for models, parameters, and tools for each role | [Role Configuration](./roles.md) |
+| Role Configuration | Independent settings for models, parameters, and tools for each role (main and sub-roles enable Thinking by default) | [Role Configuration](./roles.md) |
+| Task Delegation | Dispatch parallel background subtasks from the main role to delegated sub-roles | [Task Delegation](./delegation.md) |
+| Decision Acceleration | Attach lightweight local decision models to Web Filtering, File Filtering, Reply Evaluation, and Safety Review for faster pre-screening | [Decision Model Loading & Invocation](../decision/usage.md) |
+| Application Tasks | Let the agent query or launch data processing, training, quantization, RSI, and scheduled tasks directly in chat | [Use Studio Features from an Agent](./app-services.md) |
+| Inbox | Centralized notifications for pending approvals, background agent runs, training evaluations, and scheduled tasks | [Inbox](./inbox.md) |
 | MCP External Tools | Connect services and select role tools | [MCP External Tools](../mcp/overview.md) |
 | Advanced Parameters | Fine-grained control over tool timeouts, search limits, security policies, etc. | [Advanced Settings](./advanced-settings.md) |
 | Attachments & KB | Usage methods for files, images, knowledge bases, etc. | [Attachments & KB](./attachments.md) |

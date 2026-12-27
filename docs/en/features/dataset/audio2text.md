@@ -1,7 +1,7 @@
 # Audio to Text
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Transcribe local audio files in batches into timestamped text, with optional subtitle and document exports. Use it for meeting recordings, interviews, and podcasts. This page covers file transcription, not live microphone transcription.
 
@@ -110,3 +110,5 @@ Check that the recording contains clear speech and that the language setting is 
 ## Related Guides
 
 - [Dataset Overview](./overview.md)
+
+> Note: Stopping a task midway only cancels the current batch transcription queue; the loaded speech recognition model remains resident in memory for faster subsequent runs. To free system memory or VRAM, unload the model manually under **Model Center → Speech to Text**.

@@ -14,9 +14,11 @@
 - 由外部智能体通过服务接口自动串联数据清洗、模型微调、RSI 调优、决策评测与定时任务。
 - 通过标准 MCP 或 JSON-RPC 长连接将 ModxAI 挂载为外部客户端的常驻本地能力底座。
 
-## 单次命令调用（`modx exec`）
+## 单次命令调用（`modx exec` 与 `modx chat`）
 
-脚本与自动化流程中最直接的调用方式为 `modx exec`：
+脚本与自动化流程支持两类单次命令入口：需要自主调用工具、读写工作区或按 JSON Schema 校验输出时使用 `modx exec`；仅需轻量模型问答或结合知识库直接生成回复时使用 `modx chat`（同样支持 `--session`、`--kb`、`--output-format {text,json,stream-json}` 与 `-o`）。
+
+`modx exec` 常用自动化输出选项：
 
 - `--output-format json`：执行完成后输出单条完整 JSON 结果。
 - `--output-format stream-json`：按行实时输出状态、工具调用与最终结论（JSONL 事件流）。
@@ -65,7 +67,7 @@ modx run steer <run_id> "跳过集成测试目录，重点核查核心业务模�
 在 `--mode ask` 模式下，若任务中途需要人工批准工具操作或回答提问，`modx exec` 或 `modx run watch` 会以退出码 `6` 返回。从输出 JSON 中提取 `run_id` 与 `interaction_id` 后，可通过 `modx run respond` 处理：
 
 ```sh
-# 批准工具操作
+# 批准工具操作（若该终端命令需临时联网，可将 approve 换为 approve_with_network 仅本次放行联网）
 modx run respond <run_id> --interaction <interaction_id> --action approve
 
 # 回答选择题（传入选项 ID）
@@ -97,8 +99,8 @@ modx service invoke schedule.list --params-json '{}' --json
 
 ## 长连接接入：MCP 与 JSON-RPC
 
-- **`modx mcp-serve`**：通过标准 MCP stdio 协议将 ModxAI 接入支持 MCP 的外部客户端（如 Claude Code 等）。
-- **`modx rpc`**：通过 stdio 提供 JSON-RPC 2.0 长连接服务，适合自建编排器持续收发流式事件（需跨工作区操作时可追加 `--allow-any-workspace`）。
+- **`modx mcp-serve`**：通过标准 MCP stdio 协议将 ModxAI 接入支持 MCP 的外部客户端（如 Claude Code 等），同时暴露智能体任务工具、应用服务工具与直连对话工具（`chat_send`、`chat_get`、`chat_stop`、`chat_session_*`）。
+- **`modx rpc`**：通过 stdio 提供 JSON-RPC 2.0 长连接服务，覆盖 `run.*`、`session.*`、`chat.*`、`model.*` 与 `service.*` 方法，适合自建编排器持续收发流式事件（需跨工作区操作时可追加 `--allow-any-workspace`）。
 
 ### MCP 客户端接入配置示例
 
@@ -123,7 +125,7 @@ modx service invoke schedule.list --params-json '{}' --json
 }
 ```
 
-若外部客户端启动子进程时未加载 shell `PATH`，可将 `"command"` 替换为 `"/Users/你的用户名/.local/bin/modx"` 绝对路径。
+若外部客户端启动子进程时未加载系统 `PATH`，可将 `"command"` 替换为 `modx` 可执行文件的实际绝对路径（各平台默认路径见 [ModxAI CLI 概览与安装](./overview.md#默认目录说明)）。
 
 常用启动参数说明：
 

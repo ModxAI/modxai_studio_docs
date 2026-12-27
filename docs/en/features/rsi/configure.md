@@ -36,9 +36,9 @@ A generative teacher LLM may occasionally reward fluent phrasing while overlooki
 | **Decision Model** | Select a decision model registered in Model Center |
 | **Evaluation Task** | Select the judgment task from the model's bound schema |
 | **Input Scope** | Evaluate **Student Answer Only** (default) or **Tool Evidence & Answer** |
-| **Objective Score Weight** | Share of the composite score assigned to the decision model (`0–1`, default `0.5` for an equal 50/50 blend) |
-| **Scoring Rules** | Click **Add Rule** to define expected answers, weights, and whether each rule acts as a **Hard Gate** |
-| **Failed Gate Cap** | Maximum composite score allowed (`0–100`, default `0`) whenever any **Hard Gate** fails |
+| **Judge Weights** | Linked sliders balancing **Teacher** and **Objective** score shares, fixed to a combined `100%` (default `50%` each) |
+| **Scoring Rules** | Click **Add Rule** to define **Rule Question**, **Expected Answer**, **Rule Weight**, and whether to enable **Veto** (failing rounds are not adopted and cannot reach the target score) |
+| **Score Cap** | Maximum blended score allowed (`0–100`, default `0`) whenever a **Veto** rule triggers |
 
 When enabled, the decision model evaluates each round independently; uncertain-record logging pauses automatically during RSI scoring so evaluation items never pollute operational logs.
 
@@ -59,7 +59,7 @@ After selecting a model, expand **Model Parameters** if needed. Available option
 | Parameter | Guidance |
 |---|---|
 | **Context Length** | Leave blank to use the model settings; 0 uses the model's context limit. A small context may not fit the tasks, material, and evaluation evidence. |
-| **Maximum Output Tokens** | 0 uses an automatic output budget. Increase it if needed, while leaving room for the input. |
+| **Maximum Output Tokens** | `0` uses an automatic output budget (12% of the model's effective context, subject to a safety cap). Increase it if needed, while leaving room for the input. |
 | **Temperature**, **Top P**, **Top K**, **Min P**, **Repetition Penalty** | Control generation. Start with the defaults and adjust for your task. Changing these also changes the comparison conditions. |
 | **Thinking Depth** | Choose an option supported by the model. Deeper reasoning may take longer and increase online charges. |
 | **LoRA** | Select an existing adapter for a compatible local model. |

@@ -10,6 +10,7 @@ Use Settings to install environments, adjust app options, change the theme, and 
 - [Feature Overview](#feature-overview)
 - [Interface Layout](#interface-layout)
 - [Environment Configuration](#environment-configuration)
+- [Security Settings](#security-settings)
 - [General Settings](#general-settings)
 - [Global Parameters](#global-parameters)
 - [Theme Settings](#theme-settings)
@@ -22,7 +23,7 @@ Use Settings to install environments, adjust app options, change the theme, and 
 
 ## Feature Overview
 
-Use Settings to install environments, change the interface language and theme, and adjust how the app starts and closes.
+Use Settings to install environments, manage security policies and local database recovery keys, change the interface language and theme, and adjust how the app starts and closes.
 
 ---
 
@@ -35,6 +36,7 @@ Click **Settings** at the bottom of the main menu, then choose a category:
 | **General** | Language, window behavior, message send shortcut, and global parameters |
 | **System** | Environment installation and CUDA inference libraries |
 | **Agent** | Message mode, global instruction file, search ignore file, and user preferences |
+| **Security** | Global network & OS sandbox security profile, and self-held local database recovery key |
 | **Credentials** | Online model connections and credentials |
 | **MCP** | External tool connections and authorization |
 | **Appearance** | Themes and appearance |
@@ -69,7 +71,7 @@ The Environment Configuration section automatically detects and displays current
 
 | Item | Description |
 |------|-------------|
-| System | Operating system type. Path examples in these docs are written for Windows |
+| System | Operating system type of the current environment |
 | CPU | CPU core count |
 | Memory | Total system memory (GB) |
 | GPU | Graphics card type (NVIDIA/AMD) |
@@ -97,9 +99,9 @@ The system checks whether the following requirements are met:
 | **Mirror Source Selection** | Official (pypi.org) / Alibaba Cloud / Tencent Cloud; select based on your region's network conditions |
 | **Refresh** | Re-detect environment status |
 | **Clean** | Remove installed environment dependencies |
-| **Install / Upgrade Environment / Retry / Reinstall** | Adapts automatically to current status: **Install** when not installed, **Upgrade Environment** when dependencies have updates, **Retry** after an incomplete run, and **Reinstall** when already up to date |
+| **Install / Update / Retry / Reinstall** | Adapts automatically to current status: **Install** when not installed, **Update** when dependencies have updates, **Retry** after an incomplete run, and **Reinstall** when already up to date |
 
-When a new release updates runtime dependencies, ModxAI sends an **Environment Upgrade** notification. Click **Upgrade Environment** to update packages and clean up legacy dependencies automatically (stop any active tasks before upgrading).
+When a new release updates runtime dependencies, ModxAI notifies you that the runtime version has changed. Click **Update** to update packages and clean up legacy dependencies automatically (stop any active tasks before updating).
 
 When an NVIDIA GPU driver older than version 560 is detected, ModxAI recommends the CPU environment automatically for stability.
 
@@ -122,6 +124,29 @@ After installation, feature availability icons are displayed in the upper right 
 | Training | Model fine-tuning and training functions |
 
 > For detailed environment installation guide, please refer to [Environment Installation Guide](./environment.md)
+
+---
+
+## Security Settings
+
+Entry: **Settings → Security**.
+
+### Global Network & Sandbox Policy
+
+Choose the global security profile (**Balanced** / **Permissive** / **Strict** / **Local Only**) to control default network access and OS-level terminal sandbox boundaries for agent commands and web tools.
+
+### Data Recovery (Self-Held Recovery Key)
+
+ModxAI encrypts local databases (chats, agent memories, credentials, and presets) and binds them to the current device environment by default. Configure a self-held recovery key under **Settings → Security → Data Recovery** so you can unlock and migrate existing local data after switching machines or reinstalling the OS:
+
+| Action | Description |
+|--------|-------------|
+| **Generate Now** | When status is **Not Configured**, generates a 28-character (7-group) self-held recovery key. Without one configured, the original database cannot be unlocked on a new machine or after an OS reinstall. |
+| **Offline Backup** | The recovery key is displayed once after generation. Copy it or click **Export File** to save `.modxai-recovery.txt` and store it securely offline. |
+| **Verify Backup** | Once status is **Configured**, enter your saved 7-group recovery key at any time to run a read-only check confirming it matches the current database without altering local data. |
+| **Regenerate** | Rotate your recovery key by clicking **Regenerate** and confirming replacement. The old recovery key becomes invalid immediately without affecting local data. |
+
+> Desktop (`ModxAI`) and CLI (`ModxAI-CLI`) maintain independent local databases. If you migrate both, also run `modx setup --generate-recovery-key` in the CLI; see [CLI Command Reference](../cli/commands.md). For unlocking or archiving a locked database after a device change, see [Troubleshooting](../../support/troubleshooting.md#local-database-lock-and-recovery).
 
 ---
 
@@ -177,6 +202,10 @@ Set the behavior when clicking the window close button:
 |--------|-------------|
 | On | Hide to system tray when minimized |
 | Off | Remain in taskbar when minimized (default) |
+
+### Remember Window Size
+
+When enabled, ModxAI Studio remembers the main window dimensions on close and restores them on the next launch.
 
 ---
 

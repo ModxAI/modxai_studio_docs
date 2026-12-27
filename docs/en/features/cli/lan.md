@@ -3,7 +3,7 @@
 > v1.2.2
 > 2026-12
 
-When your team or home setup includes a high-memory or dedicated-GPU workstation (such as a high-memory Mac Studio or GPU workstation), you can load local models on that host via ModxAI CLI and share inference across laptops and other developer machines on the same local network.
+When your team or home setup includes a high-memory or dedicated-GPU host (such as a compute server or GPU workstation), you can load local models on that host via ModxAI CLI and share inference across laptops and other developer machines on the same local network.
 
 ## Step 1: Load a Model on the Compute Host (Machine A)
 
@@ -19,7 +19,7 @@ When your team or home setup includes a high-memory or dedicated-GPU workstation
    http://<LAN_IP>:<PORT>/v1
    ```
 
-3. If macOS Firewall prompts on first load asking whether to allow incoming network connections, choose **Allow** so devices on your local network can reach the inference port.
+3. If your operating system firewall prompts on first load asking whether to allow incoming network connections, allow access so devices on your local network can reach the inference port.
 
 ### Restricting Inference to Loopback Only
 
@@ -46,8 +46,9 @@ In non-interactive scripts or automation runs, pass `--backend lan` to target a 
 # List registered LAN models
 modx model list --backend lan
 
-# Execute a one-shot task using a LAN model
+# Execute a one-shot task or direct chat using a LAN model (add --credential <ID> when multiple hosts have saved credentials)
 modx exec --backend lan --model "<model_name>" "Summarize recent changes in this repository"
+modx chat --backend lan --model "<model_name>" "Briefly summarize the error cause in this log"
 ```
 
 ## Operational Notes

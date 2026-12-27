@@ -7,7 +7,7 @@ Once decision data is ready, train a dedicated decision model via **Decision Fin
 
 ## Prerequisites
 
-1. **Training Runtime Environment**: Install an environment with training components under [Settings → System](../settings/environment.md) (if prompted after upgrading to 1.2.2, click **Upgrade Environment** first).
+1. **Training Runtime Environment**: Install an environment with training components under [Settings → System](../settings/environment.md) (if you see a prompt after upgrading to 1.2.2 that the runtime version has changed, click **Update** first).
 2. **Local Qwen3.5 Base Model Directory**: Download a complete local Hugging Face **Qwen3.5** model directory (weights, config files, and tokenizer). Single `.gguf` inference files and non-Qwen3.5 architectures are not supported here.
 3. **Train & Eval Splits**: The `train` and `eval` JSONL files produced in [Preparing Decision Data](./data.md), plus an empty output folder for training checkpoints.
 

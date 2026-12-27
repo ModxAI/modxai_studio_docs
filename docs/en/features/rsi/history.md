@@ -1,7 +1,7 @@
 # History, Continuation, and Troubleshooting
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Use History to revisit results, prepare another improvement run, or deal with stopped and failed runs.
 

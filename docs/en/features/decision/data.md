@@ -10,7 +10,7 @@ Prepare datasets for Decision Fine-Tuning under **Self-Improvement → Data → 
 | Source Data | UI Selection | Pipeline Behavior |
 | --- | --- | --- |
 | Pre-labeled JSON / JSONL records | Set File Type to **JSON** and Training Format to **Decision Data** | Validates schema and splits output directly (runs Steps 0 and 10 only), bypassing text cleaning and AI synthesis |
-| Unlabeled raw documents or records | Select **Decision Labeling** in Step 4 (AI Synthesis) and set Export Format to **Decision Data** | Splits and cleans text, synthesizes structured labels in batch against your rules, and splits output sets |
+| Unlabeled raw documents or records | Select **Decision Labeling** in Step 4 (AI Synthesis) and set Export Format to **Decision Data** (both options must be paired) | Splits and cleans text (requires at least 3 independent segments / valid deduplicated clusters for leak-free 3-way splitting), synthesizes structured labels in batch against your rules, and splits output sets |
 
 Note: When synthesizing labels from raw documents, **Decision Labeling** and **Decision Data** must be selected together; enabling only one prevents the job from starting.
 

@@ -51,7 +51,6 @@ If you need to use features dependent on Python, please go to the **Settings** p
 > - NVIDIA (recommended):
 >   - If you have an NVIDIA GPU, install the CUDA acceleration libraries under **Settings → System → CUDA Inference Library Installation**. Chat/multimodal models run fastest on NVIDIA+CUDA; Stable Diffusion (SD, image generation) currently requires CUDA and will only run after the CUDA libraries are installed.
 >   - After installing or updating the acceleration libraries, there is no need to restart the application. The changes take effect the next time a model is loaded. Inference libraries can also update themselves.
->   - In the model library, turn on speculative decoding, choose type `draft-dflash`, then choose a local draft model (GGUF).
 > - AMD (limitations):
 >   - AMD GPUs can use the built-in Vulkan acceleration for chat/multimodal models (no extra library needed), but SD inference is not supported on AMD/Vulkan at this time.
 > - No discrete GPU / integrated GPUs:
@@ -72,14 +71,17 @@ The Model Library page is divided into the following areas:
 
 ### Model Category Tabs
 
-- **Chat Model**: Text conversation model (supports GGUF and HF Transformers backends).
-- **Decision Model**: Lightweight model dedicated to fast structured classification, judgment, and scoring. See [Decision Model Loading & Invocation](../decision/usage.md).
-- **Embedding Model**: Used for RAG retrieval or generating embedding models required for RAG datasets.
-- **Rerank Model**: Used for reordering retrieval results.
-- **Multimodal Model**: Supports image-text understanding.
-- **SD Model**: Stable Diffusion image generation model.
-- **TTS Model**: Text-to-Speech model.
-- **STT Model**: Speech-to-Text model (based on faster-whisper).
+The interface displays the following model category tabs in order:
+
+- **Text Chat**: Local GGUF text conversation models powered by `llama.cpp`.
+- **Multimodal**: Local multimodal models for image and video understanding (paired with an `mmproj` vision projector).
+- **Decision Models**: Lightweight models dedicated to Yes/No, Single Choice, and Score judgments. See [Decision Model Loading & Invocation](../decision/usage.md).
+- **Hugging Face**: Standard HF Transformers models for text inference or local LoRA fine-tuning.
+- **Image Generation**: Stable Diffusion, FLUX, and Wan image and video generation models.
+- **Embedding**: Embedding models for knowledge-base indexing and RAG semantic retrieval.
+- **Rerank**: Rerank models for refining knowledge-base retrieval order.
+- **Speech to Text**: `faster-whisper`-based STT models.
+- **Text to Speech**: `Kokoro`-based TTS models.
 
 ### Model List Table
 
@@ -332,7 +334,7 @@ SD model import is more complex and requires step-by-step configuration:
 2. **Select Main Model File**: Unet/Diffusion model file (.gguf/.bin/.safetensors).
 3. **Configure Components**:
    - **VAE**: Required for all templates.
-   - **T5XXL**: Required for all templates.
+   - **T5XXL / UMT5**: Required for `flux` and selected video templates (configure per selected architecture template).
    - **CLIP-L**: Required for sd_official and flux.
    - **CLIP-G**: Required for sd_official model.
 4. **Set Inference Capabilities**: Select supported generation types (Text-to-Image/Image-to-Image/Video).
@@ -408,8 +410,11 @@ After loading a model, ModxAI Studio automatically exposes an OpenAI-compatible 
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/v1/chat/completions` | POST | OpenAI-compatible chat inference endpoint |
-| `/v1/models` | GET | List currently available models |
+| `/v1/models` | GET | List currently loaded chat/multimodal models |
+| `/v1/chat/completions` | POST | OpenAI-compatible chat and streaming inference endpoint |
+| `/v1/embeddings` | POST | Vector embedding endpoint (requires a loaded embedding model) |
+| `/v1/rerank` | POST | Text relevance reranking endpoint (requires a loaded rerank model) |
+| `/v1/systemone` | POST | Structured decision-model judgment endpoint (requires a loaded decision model; see [Decision Model Loading & Invocation](../decision/usage.md)) |
 
 ### Use Cases
 
@@ -460,7 +465,11 @@ Chat and Multimodal models support custom context size (n_ctx):
 3. **Special Value**:
    - **0**: Use model default value (Recommended).
 4. **Save Settings**: Click "Confirm".
-5. **Reload**: Must reload model for changes to take effect.
+5. **Advanced Inference & Acceleration Options** (configure in the Context Settings panel as needed):
+   - **Concurrency Slots & Cache**: Adjust parallel slots (`n_parallel`), KV cache quantization type, batch size, prompt cache reuse, and memory lock (`mlock`).
+   - **Speculative Decoding**: Supports `ngram-simple` (no extra draft model required), or `draft-simple`, `draft-eagle3`, `draft-dflash`, and `draft-dspark` with a local GGUF **Draft Model File**.
+   - **Extension Shards (PLE)**: Optionally attach an extra GGUF shard file (`--ple`, such as an Engram vocabulary shard), supported on both Desktop and CLI.
+6. **Reload**: Must reload model for changes to take effect.
 
 **Note**:
 - Larger context consumes more memory.
@@ -557,7 +566,7 @@ Environment is automatically checked when loading the following models:
 - **LoRA Limit**:
   - Chat/Multimodal: Max 1 LoRA.
   - SD Model: Multiple LoRA (Unlimited quantity, but limited by VRAM).
-- **Concurrency Limit**: Chat and Multimodal cannot be loaded simultaneously. Chat, Decision, Embedding, Rerank, SD, TTS, and STT can be loaded simultaneously.
+- **Concurrency Limit**: Text Chat and Multimodal models cannot be loaded simultaneously. Chat (or Multimodal), Decision, Embedding, Rerank, Image Generation, TTS, and STT models can be loaded simultaneously.
 
 ### Deletion Protection
 

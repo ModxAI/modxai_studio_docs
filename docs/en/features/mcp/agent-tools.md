@@ -1,7 +1,7 @@
 # Using MCP in Agents
 
-> v1.1.12
-> 2026-11
+> v1.2.2
+> 2026-12
 
 After connecting an MCP service, select tools for a role in the current conversation, then send a task. Connections can be shared, but check tool selections for each conversation and role.
 
@@ -58,3 +58,5 @@ Ask the agent to check the result of that registration and inspect existing serv
 - [Role Configuration](../agent/roles.md)
 - [Auto Approval and Safety](../agent/auto-approval.md)
 - [Management and Troubleshooting](./manage.md)
+
+> Security Note: When an agent assists with registering or configuring an MCP service that requires browser authorization or credentials, the task pauses automatically until you confirm locally. External access channels (such as bots or external agents) cannot auto-approve or modify global MCP service configurations.

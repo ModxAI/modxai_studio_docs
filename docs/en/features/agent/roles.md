@@ -178,7 +178,8 @@ Write the role’s job in its system prompt. The main role hands it a subtask, o
 
 - Click **Add Role** to create a delegated sub-role.
 - Each sub-role can independently configure models, system prompts, permitted tools, **Read-Only Mode**, **Isolated Mode**, and **Output Schema**; the main role configures **Concurrency Limit** (`4` by default, range `1–16`).
-- Newly created sub-roles default to **Max Tool Rounds** = `100` and **Inference Timeout** = `600` seconds.
+- Newly created main roles and delegated sub-roles enable **Thinking** by default; **Max Tool Rounds** (`100` default for sub-roles) is located under the role's **Toolset** settings, and **Inference Timeout** defaults to `600` seconds.
+- For low-latency objective rule checks, you can also bind a local decision model to **Reply Evaluation** or **Safety Review** under **Runtime Settings → Decision Acceleration**, offloading or replacing heavier LLM Evaluation and Security roles.
 - The main role can dispatch multiple background subtasks to sub-roles in parallel, steer active subtasks mid-run, or cancel individual subtasks; see [Task Delegation & Background Tasks](./delegation.md).
 
 > Note: When the main role occupies the local `llama.cpp` LLM, sub-roles must reuse that same local model or switch to HF, Online, or LAN backends. Delegation depth is limited to a single level (sub-roles do not delegate further).

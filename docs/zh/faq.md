@@ -5,23 +5,16 @@
 
 本文汇总 ModxAI 平台支持、功能选型与常见概念问答。若遇到安装失败、模型加载异常或运行报错，请直接查阅[故障排查](./support/troubleshooting.md)；查看存储路径与卸载清理步骤请见[数据目录与卸载清理](./support/data-and-cleanup.md)。
 
-## 平台与命令行版
+## 产品形态与命令行工具
 
-### Mac 能用 ModxAI 吗？
+### 桌面端（ModxAI Studio）和命令行工具（ModxAI CLI）有什么区别？
 
-可以。ModxAI 1.2.2 正式提供面向 **Mac（M 系列芯片）** 的独立命令行工具 **ModxAI CLI**（`modx`），支持终端交互对话、自动化脚本与外部智能体调用。打开终端执行以下命令即可安装（安装完成后按提示将 `~/.local/bin` 加入 `PATH`）：
+两者共用同一套本地智能体执行与推理内核，可根据使用场景单独安装或同机配合使用：
 
-```sh
-curl -fsSL https://releases.modxai.net/cli/install.sh | sh
-```
+- **ModxAI Studio（桌面端）**：提供完整的图形化界面，涵盖智能体工作台、AI 对话、模型下载与管理、知识库构建、数据处理、LoRA 微调训练、RSI 自我改进、图像与语音生成等功能。安装包请前往官方[下载页面](https://www.modxai.net/zh/download)获取。
+- **ModxAI CLI（`modx`）**：独立运行的命令行程序，无需依赖桌面客户端，提供双模式终端交互界面（智能体 / 对话 `modx --chat`）、单次直连对话（`modx chat`）、自动化执行（`modx exec`）、应用服务调用（`modx service`）以及 `mcp-serve` / `rpc` 外部接入通道，适用于终端开发、无图形界面主机及自动化流水线。各平台安装方式见 [ModxAI CLI 概览与安装](./features/cli/overview.md)。
 
-升级可运行 `modx update`，卸载可附加 `-s -- --uninstall`（保留本地会话与配置）。macOS 桌面版即将推出。完整步骤见[ModxAI CLI 概览](./features/cli/overview.md)。
-
-### Intel 芯片的 Mac 支持吗？Linux 和 Windows 命令行版呢？
-
-暂不支持 Intel Mac，目前 macOS 命令行版仅支持 Apple Silicon（M 系列芯片）。1.2.2 正式开放 Windows 桌面版（Windows 10/11 64 位）和 macOS 命令行版；macOS 桌面版、Linux ARM64 版本与 Windows 命令行版正在推进发布前测试，即将推出。
-
-### CLI 和桌面版的数据互通吗？
+### CLI 和桌面端的数据互通吗？
 
 聊天会话、本地数据库、预设和 API 凭据各自独立保存，互不干扰；Python 运行环境和底层推理加速库默认共用一份，避免重复下载数 GB 依赖。磁盘上已有的本地 GGUF 模型可直接共用，执行 `modx model register <模型路径>` 原地登记即可，不会复制原文件。详见[数据目录与卸载清理](./support/data-and-cleanup.md)。
 
@@ -115,9 +108,9 @@ curl -fsSL https://releases.modxai.net/cli/install.sh | sh
 
 ## 数据处理与模型训练
 
-### 数据处理可以在后台运行吗？支持断点续跑吗？
+### 数据处理可以在后台运行吗？支持中断后继续处理吗？
 
-处理任务默认在后台执行，切换页面不影响进度。SFT 与 RAG 的文本、代码流程支持断点续跑：取消勾选已完成步骤、保留待执行步骤并确保前置输出存在即可。音频转文本不支持断点续跑，重新开始会从头转录，详见[音频转文本](./features/dataset/audio2text.md)。
+处理任务默认在后台执行，切换页面不影响进度。SFT 与 RAG 的文本、代码流程支持中断后继续处理：取消勾选已完成步骤、保留待执行步骤并确保前置输出存在即可。音频转文本不支持从中断处续传，重新开始会从头转录，详见[音频转文本](./features/dataset/audio2text.md)。
 
 ### 什么是结构化数据输入与思维链模式（CoT）？
 
@@ -160,7 +153,14 @@ SFT 与预训练请优先使用输出的 `train/final_dataset.jsonl`，详见[SF
 
 当前版本内置支持中文和英文。日语等其他语言需要额外依赖库，暂未内置。
 
-## 数据清理与技术支持
+## 数据安全、清理与技术支持
+
+### 换机或重装系统后，原来的对话和本地数据还能恢复吗？
+
+可以，但需提前配置自持恢复码。ModxAI 的本地数据库默认与本机环境绑定加密，换机或重装系统后直接拷贝数据目录会触发锁定保护：
+
+- **提前备份**：桌面端在「设置 → 安全 → 数据恢复」中生成 7 组恢复码并离线保存（支持导出 `.modxai-recovery.txt` 与只读核验）；CLI 通过 `modx setup --generate-recovery-key` 生成。桌面端与 CLI 数据库相互独立，需分别备份。
+- **新机解锁**：将原数据目录放入新设备对应位置后，桌面端在「本地数据库已锁定保护」界面输入恢复码解锁，CLI 运行 `modx setup --unlock-recovery` 完成重新绑定。详见[安全设置](./features/settings/overview.md#安全设置)、[CLI 命令参考](./features/cli/commands.md)与[故障排查](./support/troubleshooting.md#本地数据库锁定与恢复)。
 
 - 查看目录位置与卸载清理步骤：[数据目录与卸载清理](./support/data-and-cleanup.md)
 - 按报错症状排查问题：[故障排查](./support/troubleshooting.md)

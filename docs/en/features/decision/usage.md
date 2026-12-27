@@ -27,9 +27,20 @@ When **Uncertain Records** is enabled, any live judgment where at least one ques
 
 Note that **uncertain logs record low-confidence raw inputs only, without ground-truth answers**, so they cannot be used directly as fine-tuning or evaluation files. Instead, pair them with a **Uncertain Threshold Check** scheduled task to monitor volume; when a recurring pattern accumulates, label a targeted batch with ground-truth answers and retrain.
 
-## Four Invocation Channels
+## Five Invocation Channels
 
-### 1. Agent Tools
+### 1. Agent Decision Acceleration (4 Built-In Slots, Recommended)
+
+Without writing code or asking the primary model to assemble tool arguments manually, you can open **Runtime Settings → Decision Acceleration** in the desktop Agent Workbench (or `/agent` → **Decision Acceleration** in the CLI TUI), pick a registered local decision model for each of the four built-in slots, and click **Apply Rules** in the **Pass Rules** drawer (when different slots use different decision models, ModxAI switches them automatically on demand):
+
+| Acceleration Slot | Purpose | Recommended Configuration |
+| --- | --- | --- |
+| **Web Filtering** | Automatically filters low-relevance web search results and soft-folds unrelated fetched body text before passing context to the primary role | Enable **Pass on Uncertain** if needed so borderline references are not dropped |
+| **File Filtering** | Uses a decision model to batch-screen relevant workspace files before the primary role reads them in full | Ideal for medium-to-large codebases or document repositories |
+| **Reply Evaluation** | Evaluates the primary role's final response against objective criteria before delivery and sends failing drafts back for revision | Confirm and apply rules before enabling; turning off **Pass on Uncertain** is recommended; applies to the primary role only |
+| **Safety Review** | Screens high-risk user inputs and external tool outputs upfront at roughly 0.1-second latency | Confirm and apply rules before enabling; turning off **Pass on Uncertain** is recommended; delegated sub-roles inherit this setting automatically |
+
+### 2. Agent Tools
 
 1. In the Agent Workbench, click the wrench icon in the header to open tool selection for your main role or delegated sub-role.
 2. Expand the **Decision Models** category and enable the tools needed for the role:
@@ -43,16 +54,16 @@ Note that **uncertain logs record low-confidence raw inputs only, without ground
 
 See [Use Studio Features from an Agent](../agent/app-services.md).
 
-### 2. RSI Objective Judge
+### 3. RSI Objective Judge
 
 When creating a task under **Self-Improvement**, expand **Objective Judge** to pair a rule-bound decision model alongside the teacher LLM:
 
-- Configure **Evaluation Task**, **Input Scope** (**Student Answer Only** or **Tool Evidence & Answer**), and **Objective Score Weight** (`0.5` by default, blending 50% teacher score with 50% objective decision score).
-- Add expected answers under **Scoring Rules**, and optionally mark critical rules as a **Hard Gate** with a **Failed Gate Cap**. Any iteration failing a hard gate is capped at that maximum score and excluded from final recommendation.
+- Configure **Evaluation Task** and **Input Scope** (**Student Answer Only** or **Tool Evidence & Answer**), and adjust **Teacher** vs. **Objective** weighting via the linked **Judge Weights** slider (fixed to a combined `100%`).
+- Under **Scoring Rules**, click **Add Rule** to define **Rule Question**, **Expected Answer**, and **Rule Weight**, and optionally enable **Veto** with a **Score Cap** for non-negotiable criteria. Whenever a veto rule triggers, that round is marked **Veto Triggered — Round Not Adopted**, its blended score cannot exceed the score cap, and it cannot trigger early target-score stopping.
 
 See [Configure and Start a Run](../rsi/configure.md) and [Compare and Export Results](../rsi/results.md).
 
-### 3. Scheduled Decision Evaluation
+### 4. Scheduled Decision Evaluation
 
 Under **More → Scheduled Tasks**, create a **Decision Evaluation** task in one of two modes:
 
@@ -61,7 +72,7 @@ Under **More → Scheduled Tasks**, create a **Decision Evaluation** task in one
 
 See [Scheduled Tasks Overview](../scheduler/overview.md).
 
-### 4. ModxAI CLI and Local HTTP API
+### 5. ModxAI CLI and Local HTTP API
 
 Automation scripts and external agents can invoke decision models directly via ModxAI CLI or the local HTTP endpoint.
 

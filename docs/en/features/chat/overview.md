@@ -1,5 +1,8 @@
 # AI Chat
 
+> v1.2.2
+> 2026-12
+
 Chat with a loaded model, or ask a multimodal model about images. You can also connect a knowledge base for text chat.
 
 Hover over the corresponding conversation entry in the main menu to view its conversation list. Selecting a conversation opens it. Use **Runtime Settings** at the top right to adjust the current conversation.
@@ -209,7 +212,11 @@ These are advanced inference settings. Keep the defaults when starting out. Befo
 
 ### RAG Parameters (Collapsible Panel)
 
-See the [RAG Retrieval Augmented Generation](#rag-retrieval-augmented-generation) section above.
+See the [RAG Retrieval Augmented Generation](#rag-retrieval-augmented-generation) section above (note: knowledge-base retrieval is automatically disabled while a multimodal model is loaded).
+
+### Context Usage & History Compaction
+
+The chat interface tracks the current session's used context percentage in real time and persists per-session parameters and prompt settings in the local database (shared with `modx chat` and TUI Chat mode). When a long multi-turn conversation approaches the model's context limit, trigger history compaction to summarize older turns and free window space without losing key context.
 
 ---
 

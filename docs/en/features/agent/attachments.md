@@ -1,7 +1,7 @@
 # Attachments & Knowledge Bases
 
-> v1.1.11
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Click **+** on the left of the agent input to add local files, connect a knowledge base, or reference another directory. Check the selected files and directories before sending the task.
 
@@ -54,7 +54,7 @@ Embedding retrieval needs an embedding model that matches the knowledge base. Re
 
 1. Click **+ → Workspace Reference(Read-only)**.
 2. Choose an existing directory in the system directory picker.
-3. Check the reference shown beside the input, then send the task.
+3. Check the reference shown beside the input (up to 10 read-only external reference directories per session, enforced by the OS sandbox), then send the task.
 
 Repeat to add other directories. Use the close button on a reference tag to remove it. References are kept per conversation. Avoid selecting a parent directory containing private material unrelated to the task.
 

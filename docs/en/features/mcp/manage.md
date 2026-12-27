@@ -1,7 +1,7 @@
 # Management and Troubleshooting
 
-> v1.1.12
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Open **Settings → MCP** and click the body of an added service card to view its status, errors, and tools. The card's colored edge indicates status; hover over the card for the status text.
 

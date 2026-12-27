@@ -1,7 +1,7 @@
 # Quick Add and Authorization
 
-> v1.1.12
-> 2026-11
+> v1.2.2
+> 2026-12
 
 Quick Add supplies the service's connection settings. If account authorization is needed, ModxAI opens your browser so you can choose an account and access scope.
 
