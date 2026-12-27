@@ -58,7 +58,11 @@ modx model register <模型路径>
 
 仅卸载 CLI 程序文件（默认保留本地会话、配置与模型）：
 
-- **Windows（PowerShell）**：使用 `install.ps1` 传入 `-Uninstall` 参数执行卸载（例如 `.\install.ps1 -Uninstall`，详见[下载页面](https://www.modxai.net/zh/download)）。
+- **Windows（PowerShell）**：
+
+  ```powershell
+  & ([scriptblock]::Create((irm https://releases.modxai.net/cli/install.ps1))) -Uninstall
+  ```
 - **macOS 与 Linux**：
 
   ```sh

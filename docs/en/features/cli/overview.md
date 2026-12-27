@@ -13,7 +13,11 @@ ModxAI CLI (`modx`) is ModxAI's standalone command-line tool. Developers can cha
 
 ### Windows (PowerShell)
 
-On Windows 10/11 (64-bit, installing to an NTFS volume), open PowerShell and run the PowerShell install command from the [download page](https://www.modxai.net/en/download) (or download `install.ps1` and run `.\install.ps1` locally).
+On Windows 10/11 (64-bit, installing to an NTFS volume), open PowerShell and run the following command to install the latest stable release:
+
+```powershell
+irm https://releases.modxai.net/cli/install.ps1 | iex
+```
 
 The installer automatically adds `%USERPROFILE%\.modxai\current` to your user `Path` environment variable. Reopen your terminal window and run `modx --version` to verify.
 
@@ -117,7 +121,11 @@ Append `--offline` in air-gapped environments (rollbacks below the minimum secur
 
 ### Uninstall
 
-- **Windows (PowerShell)**: Run `install.ps1` with `-Uninstall` (see the uninstall instructions on the [download page](https://www.modxai.net/en/download), or run `.\install.ps1 -Uninstall` locally).
+- **Windows (PowerShell)**:
+
+  ```powershell
+  & ([scriptblock]::Create((irm https://releases.modxai.net/cli/install.ps1))) -Uninstall
+  ```
 - **macOS & Linux**: Re-run the installer script with `--uninstall`:
 
   ```sh

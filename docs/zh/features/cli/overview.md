@@ -13,7 +13,11 @@ ModxAI CLI（命令名 `modx`）是 ModxAI 的独立命令行工具。开发者�
 
 ### Windows（PowerShell）
 
-在 Windows 10/11（64 位，安装目标需位于 NTFS 分区）打开 PowerShell，按[下载页面](https://www.modxai.net/zh/download)提供的 PowerShell 安装命令执行（或下载 `install.ps1` 后在本地运行 `.\install.ps1`）。
+在 Windows 10/11（64 位，安装目标需位于 NTFS 分区）打开 PowerShell，执行以下命令安装最新稳定版：
+
+```powershell
+irm https://releases.modxai.net/cli/install.ps1 | iex
+```
 
 安装脚本会自动将 `%USERPROFILE%\.modxai\current` 写入当前用户的 `Path` 环境变量。安装完成后重新打开终端窗口，运行 `modx --version` 即可验证。
 
@@ -117,7 +121,11 @@ modx update --rollback
 
 ### 卸载
 
-- **Windows（PowerShell）**：使用 `install.ps1` 并传入 `-Uninstall` 参数执行卸载（参见[下载页面](https://www.modxai.net/zh/download)卸载说明，或对本地脚本执行 `.\install.ps1 -Uninstall`）。
+- **Windows（PowerShell）**：
+
+  ```powershell
+  & ([scriptblock]::Create((irm https://releases.modxai.net/cli/install.ps1))) -Uninstall
+  ```
 - **macOS 与 Linux**：重新执行安装脚本并传入 `--uninstall` 参数：
 
   ```sh

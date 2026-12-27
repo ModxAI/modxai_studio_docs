@@ -58,7 +58,11 @@ modx model register <model_path>
 
 Remove CLI program files while keeping local sessions, settings, and models:
 
-- **Windows (PowerShell)**: Run `install.ps1` with `-Uninstall` (for example `.\install.ps1 -Uninstall`; see the [download page](https://www.modxai.net/en/download)).
+- **Windows (PowerShell)**:
+
+  ```powershell
+  & ([scriptblock]::Create((irm https://releases.modxai.net/cli/install.ps1))) -Uninstall
+  ```
 - **macOS & Linux**:
 
   ```sh
